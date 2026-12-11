@@ -45,6 +45,204 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 #repTbl td,#repTbl th{padding-inline:7px!important}
 #repTbl .pw{min-width:84px!important}
 </style>
+<style id="v24">
+table.dt{font-size:14px!important}
+.dt td.n{font-size:14.5px!important;font-weight:600}
+.dt td.n b{font-size:15px!important}
+.dt th{font-size:11.5px!important}
+.dt .rc-nm,.dt .cn span,.dt td b.rc-nm{font-size:14px!important}
+.dt small{font-size:11.5px!important}
+.pp,.dt .pill{font-size:12.5px!important}
+#repTbl .rc-nm{max-width:170px}
+.kpi b,.kpi .v{font-size:1.12em}
+</style>
+<style id="v25">
+.panels:has(#p-plan:not([hidden])){overflow:auto}
+#planBox{padding:2px 2px 30px}
+.pl-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-bottom:12px}
+@media (max-width:1100px){.pl-top{grid-template-columns:1fr}}
+.pl-card{border:1px solid rgba(120,165,255,.28);border-radius:16px;padding:12px 14px;background:linear-gradient(180deg,rgba(14,42,98,.92),rgba(9,31,79,.94));box-shadow:var(--elev)}
+.pl-card .ah{margin-bottom:10px}.pl-q{display:inline-flex;gap:6px;flex-wrap:wrap}
+.pl-days{display:flex;flex-wrap:wrap;gap:7px}
+.pl-day{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:60px;padding:6px 8px;border-radius:11px;border:1px solid rgba(120,165,255,.35);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font:inherit;transition:background .12s,transform .12s}
+.pl-day small{font-size:10.5px;color:var(--muted)}.pl-day b{font-size:13px;direction:ltr}
+.pl-day:hover{background:rgba(53,208,255,.16);transform:translateY(-1px)}
+.pl-day.on{background:linear-gradient(145deg,#2F7CF0,#35D0FF);border-color:#9CE3FF;color:#06204F;box-shadow:0 6px 14px -6px rgba(53,208,255,.8)}
+.pl-day.on small{color:#0A2F68}.pl-day.fri:not(.on){opacity:.6}
+.pl-qf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:end}
+.pl-qf label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.pl-qf select,.pl-qf input{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;padding:6px 8px;min-width:0}
+.pl-qf select option{color:#111}
+.pl-qb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.pl-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:1000px){.pl-kpis{grid-template-columns:repeat(3,1fr)}}
+.pl-kpis>div{border:1px solid rgba(120,165,255,.28);border-radius:14px;padding:9px 12px;background:linear-gradient(180deg,rgba(14,42,98,.92),rgba(9,31,79,.94))}
+.pl-kpis small{display:block;color:var(--muted);font-size:11.5px}.pl-kpis b{font-size:20px;direction:ltr;display:block;text-align:start}
+.pl-grid{border:1px solid rgba(120,165,255,.28);border-radius:16px;overflow:auto;background:linear-gradient(180deg,rgba(14,42,98,.92),rgba(9,31,79,.94))}
+#plTbl{width:100%}
+#plTbl .pl-dh small{display:block;font-size:9.5px;opacity:.75}
+#plTbl .pi{width:100%;min-width:74px;text-align:end;direction:ltr;background:rgba(255,255,255,.07);border:1px solid rgba(120,165,255,.3);border-radius:8px;color:var(--ink);font:inherit;font-weight:700;padding:5px 7px}
+#plTbl .pi:focus{outline:0;border-color:#35D0FF;background:rgba(53,208,255,.15)}
+#plTbl .pi::placeholder{color:rgba(255,255,255,.3)}
+#plTbl tr.pl-rep td{background:rgba(255,255,255,.04)}
+#plTbl tr.pl-rep td:first-child .rc-nm{font-size:15px!important}
+#plTbl tr.pl-acc td{background:rgba(53,208,255,.05)}
+#plTbl tr.pl-st td{font-size:13px}
+#plTbl .pl-tg{cursor:pointer;font-style:normal;width:18px;color:#35D0FF;user-select:none}
+#plTbl .cn{display:flex;align-items:center;gap:6px}
+#plTbl .cn small{color:var(--muted);font-size:11px}
+</style>
+<style id="v25p">
+.pg .plh{font-weight:800;font-size:12.5px;color:#1E2260;margin:6px 0 6px;padding-inline-start:8px;border-inline-start:5px solid #00C9BD}
+.pg .plsig{margin-top:18px;border:1px solid #C9CFE8;border-radius:12px;padding:12px 16px}
+.pg .plsig .plc{font-size:12px;color:#1E2260;margin-bottom:26px}
+.pg .plsig .plr{display:flex;justify-content:space-between;gap:18px}
+.pg .plsig .plr span{flex:1;border-top:1px solid #8A8FB3;padding-top:5px;font-size:10px;color:#5A6088;text-align:center}
+</style>
+<style id="v26">
+.pl-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pl-rc{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;border:1px solid rgba(120,165,255,.35);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;cursor:pointer;transition:all .12s}
+.pl-rc .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#fff}
+.pl-rc .av.all{background:linear-gradient(145deg,#4F9BFF,#35D0FF);font-size:15px}
+.pl-rc b{font-size:13.5px}
+.pl-rc:hover{background:rgba(53,208,255,.16)}
+.pl-rc.on{background:linear-gradient(145deg,#2F7CF0,#35D0FF);border-color:#9CE3FF;color:#06204F;box-shadow:0 6px 16px -6px rgba(53,208,255,.8)}
+.pl-seg{display:inline-flex;border:1px solid rgba(120,165,255,.4);border-radius:12px;overflow:hidden}
+.pl-seg button{padding:8px 18px;background:rgba(255,255,255,.05);border:0;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.pl-seg button+button{border-inline-start:1px solid rgba(120,165,255,.3)}
+.pl-seg button.on{background:#2F7CF0;color:#fff}.pl-seg button:disabled{opacity:.35;cursor:default}
+.pl-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-bottom:12px}
+@media (max-width:1100px){.pl-row{grid-template-columns:1fr}}
+.pl-sec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pl-lab{font-weight:800;font-size:13px;color:#BFD9FF}
+.pl-q{display:flex;gap:6px;flex-wrap:wrap}
+.pl-qfi{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pl-qfi select,.pl-qfi input{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;padding:7px 9px;min-width:0}
+.pl-qfi input{width:130px}.pl-qfi select option{color:#111}
+.pl-tcard{border:1px solid rgba(120,165,255,.3);border-radius:16px;background:linear-gradient(180deg,rgba(14,42,98,.94),rgba(9,31,79,.96));box-shadow:var(--elev);overflow:hidden}
+.pl-th{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.pl-th b{font-size:17px;display:block}.pl-th small{color:var(--muted);font-size:12px}
+.pl-grid{overflow:auto;max-height:max(280px,calc(100dvh - 560px))}
+#plTbl{width:100%;border-collapse:separate;border-spacing:0}
+#plTbl thead th{position:sticky;top:0;z-index:2;background:#0D2B66}
+#plTbl tr.g1 th{top:0;height:26px;font-size:11px!important;letter-spacing:.04em;text-align:center}
+#plTbl tr.g1 .gh.a{background:#16377A;color:#BFD9FF}#plTbl tr.g1 .gh.b{background:linear-gradient(90deg,#0A8F73,#14A57F);color:#fff;box-shadow:inset 0 -3px 0 #F5B700}#plTbl tr.g1 .gh.c{background:#1B5A3F;color:#CFF7E3}
+#plTbl thead tr:nth-child(2) th{top:26px}
+#plTbl tr.pl-total td{position:sticky;bottom:0;z-index:2;background:linear-gradient(180deg,#2A66D8,#1743A6)!important;color:#fff;border-top:3px solid #35D0FF;font-size:15px!important}
+#plTbl tr.pl-total .pp.big{font-size:16px;padding:4px 12px}
+#plTbl .cn{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+#plTbl tr.pl-total .cn{flex-direction:row;align-items:center;gap:8px}
+#plTbl .rc-nm{max-width:260px}
+#plTbl .pi{min-width:84px}
+#plTbl td.n:nth-child(n+5):not(:nth-last-child(-n+3)){background:rgba(53,208,255,.06)}
+</style>
+<style id="v27">
+.pl-th .rc-a .ib{width:34px!important;height:34px!important;padding:0!important;border:0!important;border-radius:10px!important;display:inline-grid!important;place-items:center;box-shadow:0 3px 8px -3px rgba(0,0,0,.6)}
+.pl-th .rc-a .ib svg{width:18px!important;height:18px!important}
+.pl-th .rc-a .ib.wa{background:#25D366!important;color:#fff!important}.pl-th .rc-a .ib.ol{background:#2F7CF0!important;color:#fff!important}
+.pl-th .rc-a .ib.pdf{background:transparent!important;box-shadow:none!important;width:30px!important;height:36px!important}
+.pl-th .rc-a .ib.pdf .pdfi{width:28px!important;height:34px!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+</style>
+<style id="v28">
+.panels:has(#p-plan:not([hidden])){overflow:auto}
+#planBox{padding:0 0 4px}
+/* toolbar */
+.pl-bar{margin-bottom:8px;gap:10px}
+.pl-chips{gap:6px}
+.pl-rc{gap:6px;padding:3px 12px 3px 4px;font-size:12.5px}
+.pl-rc .av{width:22px;height:22px;font-size:9px}.pl-rc .av.all{font-size:12px}
+.pl-rc b{font-size:12.5px}
+.pl-seg button{padding:5px 14px;font-size:12.5px}
+.pl-card.pl-row{padding:8px 12px;margin-bottom:8px;gap:14px;border-radius:14px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.pl-sec{gap:5px}.pl-lab{font-size:11.5px}
+.pl-days{gap:5px;flex-wrap:nowrap}
+.pl-day{min-width:0;flex:1 1 0;padding:3px 2px;border-radius:9px}
+.pl-day small{font-size:9px}.pl-day b{font-size:11px;white-space:nowrap}
+.pl-q .btn,.pl-qfi .btn{padding:3px 10px!important;font-size:11.5px!important;min-height:0!important;height:26px}
+.pl-qfi select,.pl-qfi input{padding:3px 8px;font-size:12.5px;height:28px}.pl-qfi input{width:96px}
+.ahint{font-size:10.5px;margin-top:0}
+/* table card */
+.pl-tcard{border-radius:14px}
+.pl-th{padding:6px 12px}
+.pl-th b{font-size:15px;display:inline}.pl-th small{display:inline;margin-inline-start:10px;font-size:11.5px}
+.pl-th .rc-a{gap:6px!important}
+.pl-th .rc-a .ib{width:26px!important;height:26px!important;border-radius:8px!important}
+.pl-th .rc-a .ib svg{width:14px!important;height:14px!important}
+.pl-th .rc-a .ib.pdf{width:22px!important;height:28px!important}
+.pl-th .rc-a .ib.pdf .pdfi{width:20px!important;height:26px!important}
+.pl-grid{overflow:visible!important;max-height:none!important}
+#plTbl{table-layout:fixed}
+#plTbl thead th{position:static!important}
+#plTbl tr.g1 th{height:22px;font-size:10px!important}
+#plTbl thead tr:nth-child(2) th{height:30px;font-size:11px!important;line-height:1.1}
+#plTbl td{padding:2px 8px!important;height:auto!important;font-size:13.5px!important}
+#plTbl td.n{font-size:13.5px!important;font-weight:600}
+#plTbl tbody tr.dr:not(.pl-total){height:34px}
+#plTbl tbody tr.dr:not(.pl-total):nth-child(odd) td{background:rgba(255,255,255,.035)}
+#plTbl .cn{flex-direction:row!important;align-items:baseline!important;gap:8px}
+#plTbl .rc-nm{font-size:13.5px!important;max-width:200px;font-weight:700}
+#plTbl .cn small{font-size:10.5px!important;white-space:nowrap}
+#plTbl .pi{min-width:0;width:100%;height:26px;padding:0 8px;border-radius:7px;font-size:13px;background:rgba(255,255,255,.06);border:1px solid rgba(120,165,255,.22)}
+#plTbl .pp{font-size:12px!important;padding:2px 9px}
+#plTbl tr.pl-total td{position:static!important;height:40px!important;font-size:14.5px!important}
+#plTbl tr.pl-total .pp.big{font-size:14px!important}
+#plTbl tr.pl-total .rc-av.all{width:26px!important;height:26px!important;font-size:14px!important;border-radius:8px!important}
+</style>
+<style id="v29">
+.tab-plan #kpis{display:none}
+#planBox.dense #plTbl tbody tr.dr:not(.pl-total){height:25px}
+#planBox.dense #plTbl td{padding:1px 8px!important;font-size:12.5px!important}
+#planBox.dense #plTbl td.n{font-size:12.5px!important}
+#planBox.dense #plTbl .rc-nm{font-size:12.5px!important;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+#planBox.dense #plTbl .cn{gap:6px}
+#planBox.dense #plTbl .cn small{font-size:9.5px!important}
+#planBox.dense #plTbl .pi{height:21px;font-size:12px;border-radius:6px}
+#planBox.dense #plTbl .pp{font-size:11px!important;padding:0 7px}
+#planBox.dense #plTbl tr.pl-total{height:34px}
+#planBox.dense #plTbl tr.pl-total td{height:34px!important}
+#planBox.dense #plTbl thead tr:nth-child(2) th{height:26px}
+</style>
+<style id="v30p">
+.pg.plan .band{background:linear-gradient(125deg,#032622 0%,#0A6F5E 55%,#2BC48A 100%)}
+.pg.plan .band .glow{background:radial-gradient(circle,rgba(255,196,0,.45),transparent 65%)}
+.pg.plan .band .ey{color:#FFE08A}.pg.plan .band .sub{color:#CFF3E5}.pg.plan .band .r{color:#DDF8EE}
+.pg.plan .pmini{background:linear-gradient(125deg,#032622,#0A6F5E)}.pg.plan .pmini span{color:#CFF3E5}
+.pg.plan .stripe{background:#F5B700!important}
+.pg.plan .kp .hl{background:linear-gradient(140deg,#032622,#0A6F5E);border-color:#032622}.pg.plan .kp .hl small{color:#CFF3E5}
+.pg.plan .kp>div::before{background:#F5B700!important}
+.pg.plan .kp>div:nth-child(2) b{color:#0A6F5E}
+.pg.plan .plh{color:#064E42;border-inline-start-color:#F5B700;background:linear-gradient(90deg,#FFF6D6,transparent);padding-block:3px}
+.pg.plan th{background:#E3F4EE;color:#0B5B4D;border-bottom:1px solid #BFE3D6}
+.pg.plan th.dy{background:#FFE9A8;color:#6B4A00;border-bottom:2px solid #F5B700}
+.pg.plan td.dy{background:#FFF8E1;color:#4A3500;font-weight:700}
+.pg.plan table.tt tr.rs td{border-bottom:1px solid #E4EFEA}
+.pg.plan table.tt tr.ga td{background:linear-gradient(180deg,#0B5E50,#06362F);color:#fff;border-top:2px solid #F5B700}
+.pg.plan table.tt tr.ga td:first-child{border-inline-start:6px solid #F5B700}
+.pg.plan table.tt tr.ga td.dy{background:linear-gradient(180deg,#B8860B,#8A6508);color:#fff}
+.pg.plan table.tt tr.tot td{background:linear-gradient(180deg,#14A57F,#0A6F5E);color:#fff;border-top:3px solid #F5B700}
+.pg.plan table.tt tr.tot td.dy{background:linear-gradient(180deg,#E0A800,#B8860B);color:#fff}
+.pg.plan .plsig{border-color:#9FD3C2;background:#F4FBF8}
+.pg.plan .plsig .plc{color:#064E42}
+.pg.plan .pfoot{border-top-color:#BFE3D6}
+</style>
+<style id="v31">
+.pl-days{flex-wrap:wrap!important}
+.pl-day{flex:0 0 calc((100% - 5px*11)/12)!important;min-width:46px}
+.pl-day.past:not(.on){opacity:.55}
+.pl-day.past:not(.on) b{text-decoration:none}
+.pl-day.on.past{background:linear-gradient(145deg,#0A8F73,#14A57F);border-color:#7FE0C4;color:#fff}
+.pl-day.on.past small{color:#D9FBEF}
+.pl-card.pl-row{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+</style>
+<style id="v32">
+#plTbl .pi{padding:0 3px!important;text-align:center!important;font-size:12.5px!important;letter-spacing:-.1px}
+#plTbl td{padding-inline:4px!important}
+#plTbl td:first-child{padding-inline:8px!important}
+#plTbl td.n{text-align:center}
+#plTbl th.n{text-align:center}
+.pl-grid{overflow:visible!important}
+</style>
 </head>
 <body>
 <div class="bgw" id="bgw" aria-hidden="true"></div>
@@ -801,6 +999,7 @@ table.dt{font-size:12px!important}
   <button type="button" data-tab="accts"><span data-i="tabAccts">الحسابات</span></button>
   <button type="button" data-tab="cats"><span data-i="tabCats">الكاتيجري</span></button>
   <button type="button" data-tab="region"><span data-i="tabRegion">المنطقة الشمالية</span></button>
+  <button type="button" data-tab="plan"><span data-i="tabPlan">الخطة</span></button>
   <button type="button" data-tab="admin"><span data-i="tabAdmin">أدمن</span></button>
 </nav>
 <div id="warnHost"></div>
@@ -818,6 +1017,7 @@ table.dt{font-size:12px!important}
   <section class="panel" id="p-accts" hidden><div class="tablewrap"><table class="t rt" id="acTbl"></table></div></section>
   <section class="panel" id="p-cats" hidden><div id="catBox"></div></section>
   <section class="panel" id="p-region" hidden><div id="regBox"></div></section>
+  <section class="panel" id="p-plan" hidden><div id="planBox"></div></section>
   <section class="panel" id="p-admin" hidden>
     <div class="admin">
       <div class="acol" id="admFiles"></div>
@@ -1260,16 +1460,23 @@ function update(){
   modeAuto();
   S.R=S.master?Core.compute(S.master,S.acct||{},rows,{dedupe:S.set.dedupe,start:Date.parse(S.set.start+'T00:00:00Z')}):null;
   S.P=Core.pace(S.set.start,S.set.days,S.set.today);
-  doAnim=true;renderHero();renderPeriods();renderSources();renderSettings();renderWarn();renderKpis();renderAttn();renderReps();renderAccounts();renderCatTab();renderRegion();renderAudit();requestAnimationFrame(fit);
+  doAnim=true;renderHero();renderPeriods();renderSources();renderSettings();renderWarn();renderKpis();renderAttn();renderReps();renderAccounts();renderCatTab();if(S.tab==='plan')renderPlan();renderRegion();renderAudit();requestAnimationFrame(fit);
 }
 
-function tblOver(){let r=1;['repTbl','acTbl2','catTbl'].forEach(id=>{const t=document.getElementById(id);if(!t||!t.parentElement)return;const c=t.parentElement.clientWidth,w=t.offsetWidth;if(c>0&&w>c+1)r=Math.min(r,c/w)});return r}
+function tblOver(){let r=1;['repTbl','acTbl2','catTbl','plTbl'].forEach(id=>{const t=document.getElementById(id);if(!t||!t.parentElement)return;const c=t.parentElement.clientWidth,w=t.offsetWidth;if(c>0&&w>c+1)r=Math.min(r,c/w)});return r}
 function fit(){
   const app=document.querySelector('.app'),pn=document.querySelector('.panels');if(!app||!pn)return;
-  if(S.tab==='admin'){app.style.setProperty('--rp','2px');return}
+  if(S.tab==='admin'){app.style.setProperty('--rp','2px');app.style.setProperty('--z','1');return}
   let z=1;app.style.setProperty('--z','1');
-  const onR=()=>!$('p-reps').hidden;
+  const onR=()=>!$('p-reps').hidden||S.tab==='plan';
   for(let k=0;k<14&&z>.5;k++){const need=pn.scrollHeight,have=pn.clientHeight,r=Math.min(have/Math.max(1,need),onR()?tblOver():1);if(r>=.998)break;z=Math.max(.5,z*r*0.985);app.style.setProperty('--z',z.toFixed(3))}
+  /* grow: when the screen has spare room, enlarge everything so numbers are easy to read */
+  if(z>=.999&&onR()){
+    const bot=()=>Math.max(...[...document.querySelectorAll('#p-reps .sbox')].map(b=>b.getBoundingClientRect().bottom));
+    const lim=window.innerHeight-14;let g=1;
+    for(let k=0;k<10;k++){const ng=Math.min(1.5,g*1.05);if(ng===g)break;app.style.setProperty('--z',ng.toFixed(3));if(bot()>lim||tblOver()<.998||document.documentElement.scrollWidth>window.innerWidth+1){app.style.setProperty('--z',g.toFixed(3));break}g=ng}
+    z=g;
+  }
   /* use spare height: taller rows */
   app.style.setProperty('--rp','2px');
   try{const bx=[...document.querySelectorAll('#p-reps:not([hidden]) .sbox')];if(bx.length){const used=Math.max(...bx.map(b=>b.offsetHeight)),rows=Math.max(...['repTbl','acTbl2','catTbl'].map(i=>document.getElementById(i).rows.length)),free=pn.clientHeight-used-24;const ex=Math.max(0,Math.min(9,Math.floor(free/(rows*2.2))));app.style.setProperty('--rp',(2+ex)+'px');if(pn.scrollHeight>pn.clientHeight+1)app.style.setProperty('--rp',Math.max(2,1+ex-2)+'px')}}catch(e){}
@@ -1278,7 +1485,7 @@ function fit(){
 }
 window.addEventListener('resize',()=>{clearTimeout(fit._t);fit._t=setTimeout(fit,80)});
 /* re-fit when late-loading fonts or data change the table widths */
-function needFit(){if(S.tab==='admin')return false;const pn=document.querySelector('.panels');if(!pn)return false;if(pn.scrollHeight>pn.clientHeight+1)return true;return !$('p-reps').hidden&&tblOver()<.998}
+function needFit(){if(S.tab==='admin')return false;const pn=document.querySelector('.panels');if(!pn)return false;if(pn.scrollHeight>pn.clientHeight+1)return true;return (!$('p-reps').hidden||S.tab==='plan')&&tblOver()<.998}
 let _rf;const refit=()=>{if(Date.now()-(fit._t0||0)<700)return;clearTimeout(_rf);_rf=setTimeout(()=>{if(needFit())fit()},150)};
 try{const ro=new ResizeObserver(refit);['repTbl','acTbl2','catTbl'].forEach(id=>{const e=document.getElementById(id);e&&ro.observe(e)})}catch(e){}
 try{document.fonts.ready.then(()=>setTimeout(fit,60));document.fonts.addEventListener('loadingdone',()=>setTimeout(fit,60))}catch(e){}
@@ -2082,7 +2289,7 @@ Object.assign(I18N.ar,{tabAdmin:'أدمن',admCatsT:'أهداف الكاتيجر
 Object.assign(I18N.en,{tabAdmin:'Admin',admCatsT:'Category targets',imgZoneT:'Upload the category table image',imgZoneH:'Drop the image here or click, or paste it with Ctrl+V. You review the numbers before adding.',catHint2:'You can also type a target directly, or paste two Excel columns: category, then target.',catClr:'Clear this period targets',admDlT:'Downloads and backup',bkSave:'Save a backup',bkLoad:'Restore a backup',bkNote:'A backup keeps sales, targets and contacts. Restore it in any browser or device.',bkBad:'This is not a backup file',bkOk:'Restored',noTgtYet:'No targets added yet',addedAt:'Added',dataAt:'Data',tgtAdded:'Targets added',fromImg:'from image',fromPaste:'paste',imgTitle:'Category targets from an image',imgRead:'Reading the image... (internet needed the first time)',imgFail:'Could not read the image',imgCheck:'Check the numbers before adding. You can edit any value.',imgSum:'Sum',imgDiff:'does not match the image Total, please check',imgNone:'No category names with numbers found. Try a clearer screenshot of the table.',imgSkip:'Ignored',imgAdd:'Add targets',cancelB:'Cancel',imgBtn:'Add targets from an image (or paste the image with Ctrl+V)',catCol:'Category',catHint:'Click a target cell to enter it, or paste two Excel columns: category, then target.',addToday:"+ Today's sales",unrec:'Could not recognize the file columns',shareW:'Store shares do not total 100%',filesB:'Files',tabReps:'Reps',tabAccts:'Accounts',tabCats:'Categories',tabRegion:'Northern Region',catShare:'Share',regName:'Northern Region · Modern Trade',regXls:'Region Excel',regPdf:'Region PDF',byAcc:'By account',byRep:'By rep'});
 function closeDrawer(){$('drawer').hidden=true}
 function openDrawer(){$('drawer').hidden=false}
-function showTab(k){setTimeout(fit,30);if(k==='reps'&&S.tab!=='reps'){doAnim=true;try{renderReps()}catch(e){}}S.tab=k;['reps','accts','cats','region','admin'].forEach(x=>{$('p-'+x).hidden=x!==k});document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));store.set('dsr_tab',k)}
+function showTab(k){document.body.classList.toggle('tab-plan',k==='plan');setTimeout(fit,30);if(k==='reps'&&S.tab!=='reps'){doAnim=true;try{renderReps()}catch(e){}}S.tab=k;['reps','accts','cats','region','plan','admin'].forEach(x=>{$('p-'+x).hidden=x!==k});if(k==='plan')renderPlan();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));store.set('dsr_tab',k)}
 $('filesBtn').onclick=()=>showTab('admin');$('drClose').onclick=closeDrawer;
 $('drawer').onclick=e=>{if(e.target.id==='drawer')closeDrawer()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
@@ -2110,7 +2317,7 @@ function renderThemePop(){
 }
 $('themeBtn').onclick=e=>{e.stopPropagation();const p=$('themePop');p.hidden=!p.hidden;if(!p.hidden)renderThemePop()};
 document.addEventListener('click',e=>{const p=$('themePop');if(!p.hidden&&!p.contains(e.target))p.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('themePop').hidden=true;if(S.selAcc){S.selAcc=null;renderReps()}}if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;if(e.altKey||e.ctrlKey||e.metaKey)return;const m={'1':'reps','2':'accts','3':'cats','4':'region','5':'admin'}[e.key];if(m)showTab(m)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('themePop').hidden=true;if(S.selAcc){S.selAcc=null;renderReps()}}if(/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;if(e.altKey||e.ctrlKey||e.metaKey)return;const m={'1':'reps','2':'accts','3':'cats','4':'region','5':'plan','6':'admin'}[e.key];if(m)showTab(m)});
 buildWaves();(function(){let k=store.get('dsr_theme');if(!store.get('dsr_v19')){store.set('dsr_v19',1);k='poly'}applyTheme(k||'poly')})();
 setInterval(()=>{if(S.theme==='sky')applyTheme('sky')},300000);
 
@@ -2132,6 +2339,162 @@ $('pEnd').onchange=e=>{const v=e.target.value;if(!v)return;if(v<S.set.start){toa
 $('sig').onchange=e=>{S.set.sig=e.target.value;store.set('dsr_set',S.set)};
 $('dedupe').onchange=e=>{S.set.dedupe=e.target.checked;store.set('dsr_set',S.set);update()};
 $('resetB').onclick=resetBuiltin;
+
+
+/* ---------- Push plan (آخر الأيام): per-day commitments, rolled up rep > account > store ---------- */
+const PLX={ar:{rest:'الأيام المتبقية',allP:'كل الفترة',lvRep:'المندوب',lvAcc:'الحساب',lvStore:'المتجر',reqNums:'الأرقام المطلوبة من المندوب',result:'النتيجة بعد الخطة',achTd:'المتحقق حتى اليوم',finalT:'الإجمالي المتوقع',qfHint:'يُوزَّع الرقم على الأيام المختارة وعلى المتاجر حسب المتبقي لكل متجر.',tab:'الخطة',title:'خطة الدفع للأيام الأخيرة',days:'أيام الدفع',last:'آخر',dayW:'أيام',clr:'مسح الأيام',qf:'تعبئة سريعة',rep:'المندوب',acc:'الحساب',all:'الكل',amt:'رقم إجمالي',pct:'حتى نسبة %',mode:'طريقة التحديد',apply:'تطبيق',clearScope:'مسح خطة هذا النطاق',clearAll:'مسح الخطة كلها',planned:'المخطط',proj:'المتوقع',projPct:'النسبة المتوقعة',gapT:'الفرق عن الهدف',noDays:'اختر الأيام أولًا (أعلاه) ثم أدخل الأرقام',total:'الإجمالي',name:'المندوب / الحساب / المتجر',tgt:'الهدف',bill:'المبيعات الحالية',rem:'المتبقي',plan:'الخطة',pj:'المتوقع %',hintEdit:'عدّل أي خانة: رقم المندوب أو الحساب يتوزع على متاجره حسب المتبقي لكل متجر.',days0:'لا توجد أيام متاحة',pdf:'PDF الخطة',send:'إرسال',needPlan:'لا توجد خطة لهذا المندوب بعد',hdr:'خطة الالتزام بالمبيعات',cum:'التراكمي',date:'التاريخ',amount:'المبلغ المخطط',cumPct:'النسبة التراكمية',byAcc:'حسب الحساب',byStore:'حسب المتجر',acct:'الحساب',store:'المتجر',commit:'التزام المندوب',sigR:'توقيع المندوب',sigM:'اعتماد المدير',dt:'التاريخ',curNow:'الوضع الحالي',afterPlan:'بعد تنفيذ الخطة',eachDay:'يوميًا',ach:'التحقيق',subj:'خطة الالتزام',waTxt:(n,pl,pc,days)=>'السلام عليكم '+n+'،\nمرفق خطة الالتزام بالمبيعات لآخر الأيام.\nإجمالي المخطط: '+pl+'\nالنسبة المتوقعة بعد الخطة: '+pc+'\nالأيام: '+days+'\nنرجو الالتزام بالأرقام اليومية.'},
+en:{rest:'Remaining days',allP:'Whole period',lvRep:'Rep',lvAcc:'Account',lvStore:'Store',reqNums:'Numbers required from the rep',result:'Result after the plan',achTd:'Achieved to date',finalT:'Projected total',qfHint:'The number is spread over the chosen days and across stores by what each still needs.',tab:'Plan',title:'Final-days push plan',days:'Push days',last:'Last',dayW:'days',clr:'Clear days',qf:'Quick fill',rep:'Rep',acc:'Account',all:'All',amt:'Total number',pct:'Up to %',mode:'Mode',apply:'Apply',clearScope:'Clear this scope',clearAll:'Clear whole plan',planned:'Planned',proj:'Projected',projPct:'Projected %',gapT:'Gap to target',noDays:'Pick the days above first, then enter the numbers',total:'Total',name:'Rep / Account / Store',tgt:'Target',bill:'Billing now',rem:'Remaining',plan:'Plan',pj:'Proj. %',hintEdit:'Edit any cell: a rep or account number is split across its stores by what each store still needs.',days0:'No days available',pdf:'Plan PDF',send:'Send',needPlan:'No plan for this rep yet',hdr:'Sales commitment plan',cum:'Cumulative',date:'Date',amount:'Planned amount',cumPct:'Cumulative %',byAcc:'By account',byStore:'By store',acct:'Account',store:'Store',commit:'Rep commitment',sigR:'Rep signature',sigM:'Manager approval',dt:'Date',curNow:'Current position',afterPlan:'After the plan',eachDay:'per day',ach:'Achieved',subj:'Commitment plan',waTxt:(n,pl,pc,days)=>'Hello '+n+',\nAttached is the sales commitment plan for the final days.\nTotal planned: '+pl+'\nProjected achievement after the plan: '+pc+'\nDays: '+days+'\nPlease commit to the daily numbers.'}};
+const PX=k=>PLX[lang][k];
+Object.assign(I18N.ar,{tabPlan:'الخطة'});Object.assign(I18N.en,{tabPlan:'Plan'});
+function planObj(){const p=S.periods[S.cur];if(!p)return {days:[],cells:{}};return p.plan||(p.plan={days:[],cells:{}})}
+const isoAdd=(iso,n)=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+function planAvail(){const a=[];let d=S.set.start;const e=S.set.end;for(let k=0;k<93&&d<=e;k++){a.push(d);d=isoAdd(d,1)}return a}
+const dLab=iso=>{const d=new Date(iso+'T00:00:00Z');return{w:d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}),d:d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).replace(' ','-')}};
+const stRem=s=>Math.max(0,s.target-s.bill);
+function planCell(code,day){const c=planObj().cells[code];return c&&c[day]||0}
+function planSumStores(stores,day){return stores.reduce((a,s)=>a+planCell(s.code,day),0)}
+function planSetNode(stores,day,total){
+  const pl=planObj();total=Math.max(0,Math.round(total||0));
+  if(!stores.length)return;
+  let ws=stores.map(stRem),sw=ws.reduce((a,b)=>a+b,0);if(sw<=0){ws=stores.map(()=>1);sw=stores.length}
+  const vs=ws.map(w=>Math.floor(total*w/sw));let left=total-vs.reduce((a,b)=>a+b,0);
+  ws.map((w,i)=>[w,i]).sort((a,b)=>b[0]-a[0]).forEach(([w,i])=>{if(left>0){vs[i]++;left--}});
+  stores.forEach((s,i)=>{const v=vs[i];const c=pl.cells[s.code]||(pl.cells[s.code]={});if(v>0)c[day]=v;else delete c[day];if(!Object.keys(c).length)delete pl.cells[s.code]});
+}
+function planTotals(stores){const pl=planObj();let t=0;stores.forEach(s=>{const c=pl.cells[s.code];if(c)for(const d of pl.days)t+=c[d]||0});return t}
+function planScope(){const R=S.R,rp=S.planSel||'',ac=S.planAcc||'';return R.stores.filter(s=>(!rp||s.rep===rp)&&(!ac||s.account===ac))}
+function planRows(){
+  const R=S.R,rp=S.planSel||'',lvl=rp&&S.planLvl==='rep'?'acc':(S.planLvl||'acc');
+  const base=R.stores.filter(s=>!rp||s.rep===rp);
+  if(lvl==='rep')return R.reps.map(r=>({label:repMid(r.name),sub:r.stores.length+' '+T('stCount'),stores:r.stores,rep:r}));
+  if(lvl==='store')return base.slice().sort((a,b)=>b.target-a.target).map(s=>({label:s.name,sub:s.account,stores:[s]}));
+  const g={};base.forEach(s=>(g[s.account]=g[s.account]||[]).push(s));
+  return Object.keys(g).map(a=>({label:a,sub:g[a].length+' '+T('stCount'),stores:g[a]})).sort((a,b)=>aggOf(b.stores).target-aggOf(a.stores).target);
+}
+function renderPlan(){
+  const box=$('planBox');if(!box)return;const R=S.R;
+  if(!R){box.innerHTML='<div class="empty">'+T('noData')+'</div>';return}
+  if(!S._pluiL){S._pluiL=1;const u=store.get('dsr_plui')||{};if(u.sel!=null)S.planSel=u.sel;if(u.lvl)S.planLvl=u.lvl;if(u.mode)S.planMode=u.mode;if(u.val!=null)S.planVal=u.val}
+  if(S.planSel==null)S.planSel=R.reps.length?R.reps[0].name:'';
+  if(S.planSel&&!R.reps.some(r=>r.name===S.planSel))S.planSel='';
+  if(!S.planLvl)S.planLvl='acc';
+  const rp=S.planSel,lvl=rp&&S.planLvl==='rep'?'acc':S.planLvl;
+  const pl=planObj(),av=planAvail();pl.days=pl.days.filter(d=>d>=S.set.start&&d<=S.set.end).sort();
+  const days=pl.days,reps=R.reps,rows=planRows(),sc=rp?R.stores.filter(s=>s.rep===rp):R.stores,tot=aggOf(sc),tp=planTotals(sc),pj=tot.target>0?(tot.bill+tp)/tot.target:null;
+  const repObj=reps.find(r=>r.name===rp),ri=reps.indexOf(repObj);
+  /* rep buttons */
+  let h='<div class="pl-bar"><div class="pl-chips">'+'<button type="button" class="pl-rc'+(!rp?' on':'')+'" data-rep=""><span class="av all">∑</span><b>'+PX('all')+'</b></button>'
+   +reps.map((r,i)=>'<button type="button" class="pl-rc'+(rp===r.name?' on':'')+'" data-rep="'+esc(r.name)+'"><span class="av" style="background:'+AVG[i%AVG.length]+'">'+esc(repCode(r.name))+'</span><b>'+esc(repMid(r.name))+'</b></button>').join('')+'</div>'
+   +'<div class="pl-seg">'+[['rep',PX('lvRep')],['acc',PX('lvAcc')],['store',PX('lvStore')]].map(([k,l])=>'<button type="button" data-lvl="'+k+'" class="'+(lvl===k?'on':'')+'"'+(k==='rep'&&rp?' disabled':'')+'>'+l+'</button>').join('')+'</div></div>';
+  /* days + quick fill */
+  h+='<div class="pl-card pl-row"><div class="pl-sec"><div class="pl-lab">'+PX('days')+'</div><div class="pl-days">'
+   +(av.length?av.map(d=>{const l=dLab(d);return '<button type="button" class="pl-day'+(days.includes(d)?' on':'')+(d<S.set.today?' past':'')+(new Date(d+'T00:00:00Z').getUTCDay()===5?' fri':'')+'" data-day="'+d+'"><small>'+l.w+'</small><b>'+l.d+'</b></button>'}).join(''):'<span class="hint">'+PX('days0')+'</span>')+'</div>'
+   +'<div class="pl-q">'+[3,5,7,10].map(n=>'<button type="button" class="btn sm" data-last="'+n+'">'+PX('last')+' '+n+'</button>').join('')+'<button type="button" class="btn sm" id="plRest">'+PX('rest')+'</button><button type="button" class="btn sm" id="plAllP">'+PX('allP')+'</button><button type="button" class="btn sm" id="plDaysClr">'+PX('clr')+'</button></div></div>'
+   +'<div class="pl-sec pl-qf"><div class="pl-lab">'+PX('qf')+'</div><div class="pl-qfi"><select id="plMode"><option value="amt"'+(S.planMode!=='pct'?' selected':'')+'>'+PX('amt')+'</option><option value="pct"'+(S.planMode==='pct'?' selected':'')+'>'+PX('pct')+'</option></select><input id="plVal" inputmode="numeric" dir="ltr" placeholder="'+(S.planMode==='pct'?'100':'0')+'" value="'+esc(S.planVal||'')+'"><button type="button" class="btn sm primary" id="plApply">'+PX('apply')+'</button><button type="button" class="btn sm" id="plClrScope">'+PX('clearScope')+'</button></div><div class="ahint">'+PX('qfHint')+'</div></div></div>';
+  /* table */
+  const nD=days.length;
+  h+='<div class="pl-tcard"><div class="pl-th"><div><b>'+(rp?esc(repMid(rp)):PX('all'))+'</b><small>'+tot.n+' '+T('stCount')+' · '+PX(lvl==='rep'?'lvRep':lvl==='acc'?'lvAcc':'lvStore')+'</small></div>'
+   +(rp?'<div class="rc-a" style="display:inline-flex;gap:6px"><button class="ib wa" type="button" data-pwa="'+ri+'" title="'+T('wa')+'">'+ICON.wa+'</button><button class="ib ol" type="button" data-pml="'+ri+'" title="'+T('outlook')+'">'+ICON.mail+'</button><button class="ib pdf" type="button" data-ppdf="'+ri+'" title="'+PX('pdf')+'">'+ICON.pdf+'</button></div>':'')+'</div>';
+  if(!nD)h+='<div class="warnbox" style="margin:0 12px 10px">'+PX('noDays')+'</div>';
+  h+='<div class="pl-grid"><table class="dt" id="plTbl" style="min-width:'+(190+78+86+78+86+92+66+nD*74)+'px"><colgroup><col style="width:190px"><col style="width:78px"><col style="width:86px"><col style="width:78px">'+days.map(()=>'<col style="min-width:74px">').join('')+'<col style="width:86px"><col style="width:92px"><col style="width:66px"></colgroup><thead><tr class="g1"><th></th><th colspan="3" class="gh a">'+PX('curNow')+'</th>'+(nD?'<th colspan="'+nD+'" class="gh b">'+PX('reqNums')+'</th>':'')+'<th colspan="3" class="gh c">'+PX('result')+'</th></tr>'
+   +'<tr><th>'+PX(lvl==='rep'?'lvRep':lvl==='acc'?'lvAcc':'lvStore')+'</th><th class="n">'+PX('tgt')+'</th><th class="n">'+PX('achTd')+'</th><th class="n">'+PX('rem')+'</th>'+days.map(d=>{const l=dLab(d);return '<th class="n pl-dh"><small>'+l.w+'</small>'+l.d+'</th>'}).join('')+'<th class="n">'+PX('plan')+'</th><th class="n">'+PX('finalT')+'</th><th class="n">%</th></tr></thead><tbody>';
+  rows.forEach((o,i)=>{
+    const a=aggOf(o.stores),p=planTotals(o.stores),q=a.target>0?(a.bill+p)/a.target:null,st=statusOf(q,a.target);
+    h+='<tr class="dr"><td><div class="cn"><b class="rc-nm" title="'+esc(o.label)+'">'+esc(o.label)+'</b><small>'+esc(o.sub||'')+'</small></div></td><td class="n">'+fmt(a.target)+'</td><td class="n">'+fmt(a.bill)+'</td><td class="n" style="color:'+(a.rem<0?'#FF7A8A':'#35E0A1')+'">'+fmt(a.rem)+'</td>'
+     +days.map(d=>{const v=planSumStores(o.stores,d);return '<td class="n"><input class="pi" inputmode="numeric" dir="ltr" data-ri="'+i+'" data-d="'+d+'" value="'+(v>0?fmt(v):'')+'" placeholder="·"></td>'}).join('')
+     +'<td class="n"><b>'+(p>0?fmt(p):'-')+'</b></td><td class="n"><b>'+fmt(a.bill+p)+'</b></td><td class="n">'+(q==null?'-':'<b class="pp" style="--st:'+lt(st.col)+'">'+fmtP(q)+'</b>')+'</td></tr>';
+  });
+  const st0=statusOf(pj,tot.target);
+  h+='<tr class="dr tt pl-total"><td><div class="cn"><span class="rc-av all">∑</span><b class="rc-nm">'+PX('total')+'</b></div></td><td class="n">'+fmt(tot.target)+'</td><td class="n">'+fmt(tot.bill)+'</td><td class="n" style="color:'+(tot.rem<0?'#FFB3AC':'#9CF5CE')+'">'+fmt(tot.rem)+'</td>'
+   +days.map(d=>'<td class="n"><b>'+fmt(planSumStores(sc,d))+'</b></td>').join('')+'<td class="n"><b>'+fmt(tp)+'</b></td><td class="n"><b>'+fmt(tot.bill+tp)+'</b></td><td class="n">'+(pj==null?'-':'<b class="pp big" style="--st:'+lt(st0.col)+'">'+fmtP(pj)+'</b>')+'</td></tr>';
+  h+='</tbody></table></div></div>';
+  store.set('dsr_plui',{sel:S.planSel,lvl:S.planLvl,mode:S.planMode,val:S.planVal||''});
+  box.innerHTML=h;box.classList.toggle('dense',rows.length>9);
+  const rerender=()=>{savePeriods();renderPlan()};
+  box.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{S.planSel=b.dataset.rep;if(S.planSel&&S.planLvl==='rep')S.planLvl='acc';renderPlan()});
+  box.querySelectorAll('[data-lvl]').forEach(b=>b.onclick=()=>{S.planLvl=b.dataset.lvl;renderPlan()});
+  box.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const d=b.dataset.day,i=pl.days.indexOf(d);if(i<0)pl.days.push(d);else pl.days.splice(i,1);rerender()});
+  box.querySelectorAll('[data-last]').forEach(b=>b.onclick=()=>{pl.days=av.slice(-(+b.dataset.last));rerender()});
+  $('plRest').onclick=()=>{pl.days=av.filter(d=>d>=S.set.today);rerender()};$('plAllP').onclick=()=>{pl.days=av.slice();rerender()};
+  $('plDaysClr').onclick=()=>{pl.days=[];rerender()};
+  $('plMode').onchange=e=>{S.planMode=e.target.value;renderPlan()};$('plVal').oninput=e=>{S.planVal=e.target.value};
+  $('plVal').onkeydown=e=>{if(e.key==='Enter')$('plApply').click()};
+  $('plApply').onclick=()=>{
+    if(!pl.days.length){toast(PX('noDays'));return}
+    const s2=sc,a=aggOf(s2),v=catNum($('plVal').value);if(!v||!s2.length)return;
+    const total=S.planMode==='pct'?Math.max(0,v/100*a.target-a.bill):v;
+    pl.days.forEach(d=>planSetNode(s2,d,total/pl.days.length));rerender()};
+  $('plClrScope').onclick=()=>{sc.forEach(s=>delete pl.cells[s.code]);rerender()};
+  box.querySelectorAll('.pi').forEach(inp=>{
+    inp.onchange=()=>{planSetNode(rows[+inp.dataset.ri].stores,inp.dataset.d,catNum(inp.value));rerender()};
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const all=[...box.querySelectorAll('.pi')],ix=all.indexOf(inp);inp.blur();S._pf=[+inp.dataset.ri+1,inp.dataset.d]}};inp.onfocus=()=>inp.select();
+  });
+  if(S._pf){const [r,d]=S._pf;S._pf=null;const n=box.querySelector('.pi[data-ri="'+r+'"][data-d="'+d+'"]');if(n)setTimeout(()=>n.focus(),0)}
+  box.querySelectorAll('[data-ppdf]').forEach(b=>b.onclick=()=>planDo(+b.dataset.ppdf,'pdf',b));
+  box.querySelectorAll('[data-pwa]').forEach(b=>b.onclick=()=>planDo(+b.dataset.pwa,'wa',b));
+  box.querySelectorAll('[data-pml]').forEach(b=>b.onclick=()=>planDo(+b.dataset.pml,'mail',b));
+  clearTimeout(renderPlan._f);renderPlan._f=setTimeout(()=>{if(S.tab==='plan')fit()},30);
+}
+/* ---- plan PDF ---- */
+function planRepData(rep){
+  const pl=planObj(),days=pl.days.slice().sort(),perDay=days.map(d=>planSumStores(rep.stores,d)),tp=perDay.reduce((a,b)=>a+b,0);
+  const g={};rep.stores.forEach(s=>(g[s.account]=g[s.account]||[]).push(s));
+  return{days,perDay,tp,groups:g,proj:rep.bill+tp,pct:rep.target>0?(rep.bill+tp)/rep.target:null};
+}
+function buildPlanPages(rep){
+  const P=S.P,R=S.R,ar=lang==='ar',D=planRepData(rep),st=statusOf(D.pct,rep.target),days=D.days;
+  const dl=d=>{const l=dLab(d);return l.w+' '+l.d};
+  const kp='<div class="kp"><div class="hl" style="--c:#00C9BD"><small>'+PX('curNow')+' · '+PT('bill')+'</small>'+kvB(fN(rep.bill),ar)+'</div><div style="--c:#1E22C4"><small>'+PX('planned')+'</small>'+kvB(fN(D.tp),ar)+'</div><div style="--c:#FF6B6B"><small>'+PX('proj')+' / '+PT('target')+'</small>'+kvB(fN(D.proj)+' / '+fN(rep.target),ar,'font-size:14px')+'</div><div class="rg" style="--c:#FFC700"><div style="position:relative;width:56px;height:56px">'+ringSvg(D.pct,1,56,7,st.col,'#E3E7F4')+'<span style="position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700;color:'+st.tt+'">'+fmtP(D.pct)+'</span></div></div></div>';
+  /* day table */
+  let cum=rep.bill;const dayRows=days.map((d,i)=>{cum+=D.perDay[i];return {h:24,html:'<tr class="rs"><td><bdi>'+dl(d)+'</bdi></td><td class="n dy">'+fN(D.perDay[i])+'</td><td class="n">'+fN(cum)+'</td><td class="n"><b>'+(rep.target>0?fmtP(cum/rep.target):'-')+'</b></td></tr>'}});
+  const dayHead='<tr><th>'+PX('date')+'</th><th class="n dy">'+PX('amount')+'</th><th class="n">'+PX('cum')+'</th><th class="n">'+PX('cumPct')+'</th></tr>';
+  const dayTbl='<table class="tt"><colgroup><col><col style="width:150px"><col style="width:150px"><col style="width:130px"></colgroup>'+dayHead+dayRows.map(r=>r.html).join('')+'<tr class="tot"><td>'+PX('total')+'</td><td class="n dy">'+fN(D.tp)+'</td><td class="n">'+fN(D.proj)+'</td><td class="n">'+fmtP(D.pct)+'</td></tr></table>';
+  /* account/store matrix */
+  const showDays=days.length<=8,cw=showDays?Math.max(40,Math.floor(300/Math.max(1,days.length))):0;
+  const cg='<colgroup><col><col style="width:62px"><col style="width:62px">'+days.map(()=>'<col style="width:'+cw+'px">').join('')+'<col style="width:64px"><col style="width:52px"></colgroup>';
+  const mh='<tr><th>'+PX('byStore')+'</th><th class="n">'+PT('target')+'</th><th class="n">'+PT('bill')+'</th>'+(showDays?days.map(d=>'<th class="n c9 dy">'+dLab(d).d+'</th>').join(''):'')+'<th class="n dy">'+PX('plan')+'</th><th class="n">%</th></tr>';
+  const cg2=showDays?cg:'<colgroup><col><col style="width:80px"><col style="width:80px"><col style="width:80px"><col style="width:70px"></colgroup>';
+  const mh2=showDays?mh:'<tr><th>'+PX('byStore')+'</th><th class="n">'+PT('target')+'</th><th class="n">'+PT('bill')+'</th><th class="n dy">'+PX('plan')+'</th><th class="n">%</th></tr>';
+  const mrow=(cls,label,sub,sts,tgt)=>{const a=aggOf(sts),p=days.reduce((x,d)=>x+planSumStores(sts,d),0),pj=a.target>0?(a.bill+p)/a.target:null;
+    return '<tr class="'+cls+'"><td><bdi>'+esc(label)+'</bdi>'+(sub?'<span class="sb">'+esc(sub)+'</span>':'')+'</td><td class="n">'+fN(a.target)+'</td><td class="n">'+fN(a.bill)+'</td>'+(showDays?days.map(d=>{const v=planSumStores(sts,d);return '<td class="n c9 dy">'+(v>0?fN(v):'-')+'</td>'}).join(''):'')+'<td class="n dy"><b>'+(p>0?fN(p):'-')+'</b></td><td class="n">'+(pj==null?'-':fmtP(pj))+'</td></tr>'};
+  const mrows=[];Object.keys(D.groups).sort((a,b)=>aggOf(D.groups[b]).target-aggOf(D.groups[a]).target).forEach(an=>{
+    const sts=D.groups[an];if(!planTotals(sts)&&!sts.some(s=>stRem(s)>0))return;
+    mrows.push({h:28,g:true,html:mrow('ga',an,'  '+sts.length+' '+PT('stores'),sts)});
+    sts.slice().sort((a,b)=>planTotals([b])-planTotals([a])||stRem(b)-stRem(a)).forEach(s=>{if(planTotals([s])>0)mrows.push({h:22,html:mrow('rs',s.name,'',[s])})});
+  });
+  mrows.push({h:30,html:mrow('tot',PT('gt'),'',rep.stores)});
+  const sig='<div class="plsig"><div class="plc">'+PX('commit')+': <b>'+esc(rep.name)+'</b></div><div class="plr"><span>'+PX('sigR')+'</span><span>'+PX('sigM')+'</span><span>'+PX('dt')+'</span></div></div>';
+  const body1=kp+'<div class="plh">'+PX('hdr')+' · '+days.length+' '+PX('dayW')+'</div>'+dayTbl;
+  const chunks=paginateH(mrows,811-(30+24*(days.length+2)+20+90),743);
+  const total=Math.max(1,chunks.length);
+  const fixHead=h=>h.split('>'+PT('ey')+'<').join('>'+PX('subj')+'<').split('<div class="sub">'+esc(PX('hdr'))+'</div>').join('<div class="sub">'+esc(PT('sub'))+'</div>');
+  return (chunks.length?chunks:[[]]).map((ch,i)=>'<div class="pg plan'+(ar?' rtl':'')+'">'+pdfFrame(i===0,rep.name,PX('hdr'),st,P,R)+'<div class="pbody">'+(i===0?body1:'')+'<table class="tt">'+cg2+mh2+ch.map(x=>x.html).join('')+'</table>'+(i===total-1?sig:'')+'</div>'+pdfFoot(i,total)+'</div>').map(fixHead);
+}
+const planPdfName=rep=>'Plan '+(S.period?'P'+S.period.label.slice(-2)+' ':'')+'- '+safe(rep.name)+'.pdf';
+function planMsgTxt(rep){const D=planRepData(rep);return PX('waTxt')(rep.name,fN(D.tp),fmtP(D.pct),D.days.map(d=>dLab(d).d).join(', '))}
+async function planDo(i,how,btn){
+  const rep=S.R.reps[i],D=planRepData(rep);
+  if(!D.tp){toast(PX('needPlan'));return}
+  if(btn)btn.disabled=true;toast(T('genPdf')+' · '+esc(repMid(rep.name)),0.3);
+  try{
+    const buf=canvasesToPdf(await renderCanvases(rep,buildPlanPages)),name=planPdfName(rep),c=contactOf(rep);
+    if(how==='pdf'){const r=await saveFile(name,buf);if(r==='ok')toast(T('saved'))}
+    else if(how==='wa'){
+      const num=waNumber(c.phone);if(!num){toast(c.phone?T('noPhone'):T('needPhone'));return}
+      let shared=false;
+      try{const f=new File([buf],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:planMsgTxt(rep)});shared=true}}catch(e){if(e&&e.name==='AbortError')return}
+      if(!shared){await saveFile(name,buf);try{window.open('https://wa.me/'+num+'?text='+encodeURIComponent(planMsgTxt(rep)),'_blank','noopener')}catch(e){}toast(T('waNoCopy'))}
+    }else{
+      const to=(c.email||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){toast(T('needEmail'));return}
+      const subject=PX('subj')+' '+(S.period?'P'+S.period.label.slice(-2)+' ':'')+'– '+rep.name,text=planMsgTxt(rep)+'\n\n'+(S.set.sig||''),html='<div dir="'+(lang==='ar'?'rtl':'ltr')+'" style="font-family:Segoe UI,Tahoma,Arial,sans-serif;font-size:14px">'+esc(text).replace(/\n/g,'<br>')+'</div>';
+      const fn=name.replace(/[^\x20-\x7E]/g,'');let r;
+      if((S.mfmt||'msg')==='msg'){const bytes=buildMsg({to,subject,html,text,attName:name,attBytes:new Uint8Array(buf.slice(0))});r=await saveFile(name.replace(/\.pdf$/,'')+'.msg',new Blob([bytes],{type:'application/vnd.ms-outlook'}))}
+      else{const eml=buildEml(to,subject,html,fn,buf.slice(0));r=await saveFile(name.replace(/\.pdf$/,'')+'.eml',new Blob([eml],{type:'message/rfc822'}))}
+      if(r==='ok')toast(T((S.mfmt||'msg')==='msg'?'msgOk':'emlOk'),6);
+    }
+  }catch(e){console.error(e);toast(esc(e.message||e))}
+  if(btn)btn.disabled=false;
+}
 
 /* ---------- Admin page wiring ---------- */
 (function(){
