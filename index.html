@@ -243,6 +243,24 @@ table.dt{font-size:14px!important}
 #plTbl th.n{text-align:center}
 .pl-grid{overflow:visible!important}
 </style>
+<style id="v33">
+#admArch .ar-close{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(20,165,127,.22),rgba(245,183,0,.12));border:1px solid rgba(20,165,127,.5);margin-bottom:10px}
+#admArch .ar-list{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
+#admArch .ar-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,1.4fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:11px;border:1px solid rgba(120,165,255,.25);background:rgba(255,255,255,.04)}
+#admArch .ar-row.cur{border-color:#35D0FF;background:rgba(53,208,255,.1)}
+#admArch .ar-n b{display:block;font-size:14px}#admArch .ar-n small,#admArch .ar-m small{color:var(--muted);font-size:10.5px;display:block}
+#admArch .ar-s{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}#admArch .ar-s b{color:var(--ink);direction:ltr;display:inline-block}
+#admArch .ar-p{font-weight:800;color:#35E0A1}
+#admArch .ar-m{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#admArch .ar-tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.1);margin-inline-end:4px}
+#admArch .ar-tag.ok{background:rgba(20,165,127,.35);color:#CFF7E3}#admArch .ar-tag.cur{background:#2F7CF0;color:#fff}
+#admArch .ar-a{display:flex;gap:6px}
+</style>
+<style id="v34">
+.cl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12px}
+.cl-row .cl{padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted)}
+.cl-row .cl.ok{background:rgba(20,165,127,.3);color:#CFF7E3}.cl-row .cl.bad{background:rgba(229,72,77,.3);color:#FFD3D6}
+</style>
 </head>
 <body>
 <div class="bgw" id="bgw" aria-hidden="true"></div>
@@ -1030,6 +1048,7 @@ table.dt{font-size:12px!important}
           <div class="ahint" data-i="catHint2">يمكنك أيضًا كتابة الهدف مباشرة، أو لصق عمودين من إكسل: الكاتيجري ثم الهدف.</div>
           <div class="abtns"><button class="btn sm" type="button" id="catClr" data-i="catClr">مسح أهداف هذه الفترة</button></div>
         </div>
+        <div class="acard" id="admArch"></div>
         <div class="acard" id="admDl">
           <div class="ah"><b data-i="admDlT">التنزيل والنسخ الاحتياطي</b></div>
           <div class="abtns" id="dlBtns"><span class="pbtns"><button class="btn sm" id="xlsAll" type="button" data-i="xlsFull">Excel كامل</button><button class="btn sm" id="xlsReps" type="button" data-i="xlsReps">Excel لكل مندوب (ZIP)</button><button class="btn sm primary" id="zipAll" type="button" data-i="zip">كل التقارير PDF (ZIP)</button></span></div>
@@ -1294,8 +1313,8 @@ applyPeriod();
 function resetBuiltin(){store.set('dsr_master',null);store.set('dsr_pins',null);store.set('dsr_periods',null);store.set('dsr_last',null);S.periods={};S.periods[BUILTIN.period]={start:'2026-11-28',end:'2026-12-22',acct:Object.assign({},BUILTIN.acct)};S.cur=BUILTIN.period;applyPeriod();S.master=builtinMaster();S.srcs=S.srcs.filter(s=>!s.addon);
   autoSelect();update();toast(T('saved'))}
 function savePins(){store.set('dsr_pins',S.srcs.filter(s=>s.addon&&!s.builtin).map(s=>({file:s.file,sheet:s.sheet,include:s.include,per:s.per,at:s.at,rows:s.data.rows.map(r=>[r.code,r.val,r.cat,r.inv,r.date])})))}
-function saveLast(){const m=S.srcs.find(s=>!s.addon&&s.include);if(!m||m.data.rows.length>20000)return;if(!m.at)m.at=new Date().toISOString();store.set('dsr_last',{file:m.file,sheet:m.sheet,at:m.at,rows:m.data.rows.map(r=>[r.code,r.val,r.cat,r.inv,r.date])})}
-function savePeriods(){store.set('dsr_periods',S.periods);store.set('dsr_cur',S.cur)}
+function saveLast(){const m=S.srcs.find(s=>!s.addon&&s.include);if(!m||m.data.rows.length>400000)return;if(!m.at)m.at=new Date().toISOString();store.set('dsr_last',{file:m.file,sheet:m.sheet,at:m.at,rows:m.data.rows.map(r=>[r.code,r.val,r.cat,r.inv,r.date])})}
+function savePeriods(){store.set('dsr_periods',S.periods);store.set('dsr_cur',S.cur);try{scheduleSnap()}catch(e){}}
 
 /* ---------- formats ---------- */
 const fmt=n=>{if(n==null||!isFinite(n))return '-';const r=Math.round(n);if(r===0)return '-';const s=Math.abs(r).toLocaleString('en-US');return r<0?'('+s+')':s};
@@ -1339,7 +1358,7 @@ async function loadFiles(files){
   const imgs=files.filter(isImg);files=files.filter(f=>!isImg(f));
   if(imgs.length){S.tab!=='reps'&&showTab('reps');readCatImage(imgs[0]);if(!files.length)return}
   try{await lib('xlsx')}catch(e){toast(esc(e.message));return}
-  batchNo++;let fi=0;const missed=[];
+  batchNo++;let fi=0;const missed=[];const preSet=new Set(S.srcs);
   toast('...',0.1);
   for(const f of files){
     fi++;
@@ -1372,7 +1391,7 @@ async function loadFiles(files){
           S.srcs.push({id:nextId++,file:f.name,sheet:sh.name,addon:false,include:true,manual:false,isMasterFile:!!masterSheet,order:nextId,batch:batchNo,at:new Date().toISOString(),data:s});
         }
       }
-      if(detected&&detected!==S.cur)switchPeriod(detected,true);
+      if(detected&&detected!==S.cur)await switchPeriod(detected,true,preSet);
       if(!hit)missed.push(f.name);
     }catch(e){console.error(e);missed.push(f.name)}
   }
@@ -1393,18 +1412,27 @@ function autoSelect(){
 }
 
 const plab=l=>{const a=String(l).split('-');return 'P'+(a[1]||'').replace(/^0/,'')+' · '+a[0]};
-function switchPeriod(label,fromFile){
+async function switchPeriod(label,fromFile,pre){
+  if(label===S.cur&&!fromFile)return;
+  const old=S.cur;
+  if(fromFile&&pre){
+    const oldSrcs=S.srcs.filter(x=>pre.has(x)),fresh=S.srcs.filter(x=>!pre.has(x));
+    await snapNow(old,oldSrcs);
+    if(!S.periods[label]){const cp=S.periods[old];const len=Math.max(1,S.set.days||25);S.periods[label]={start:addDays(cp.end,1),end:addDays(cp.end,len),acct:Object.assign({},cp.acct),copied:true}}
+    const ex=await IDB.get('p:'+label);const keep=ex?srcsFrom(ex).filter(x=>!fresh.some(f=>f.addon===x.addon&&f.sheet===x.sheet&&(f.addon||f.file===x.file))):[];
+    S.srcs=keep.concat(fresh);
+    S.cur=label;applyPeriod();savePeriods();toast(T('perAuto')+' '+plab(label));return;
+  }
+  await snapNow();
   if(!S.periods[label]){
     const cp=S.periods[S.cur];const len=Math.max(1,S.set.days||25);
     S.periods[label]={start:addDays(cp.end,1),end:addDays(cp.end,len),acct:Object.assign({},cp.acct),copied:true};
   }
-  S.cur=label;applyPeriod();savePeriods();
-  if(fromFile)toast(T('perAuto')+' '+plab(label));
-  if(!fromFile){autoSelect();update()}
+  await openArchived(label);
 }
 function renderPeriods(){
   const keys=Object.keys(S.periods).sort().reverse();
-  $('perRow').innerHTML=keys.map(k=>'<button type="button" class="cbtn'+(k===S.cur?' on':'')+'" data-p="'+esc(k)+'">'+esc(plab(k))+'</button>').join('')
+  $('perRow').innerHTML=keys.map(k=>'<button type="button" class="cbtn'+(k===S.cur?' on':'')+'" data-p="'+esc(k)+'">'+esc(plab(k))+(S.periods[k].closed?' ✓':'')+'</button>').join('')
     +'<button type="button" class="cbtn" id="perAdd">+ '+T('newP')+'</button><button type="button" class="cbtn" id="perTgt">⚙ '+T('tgtBtn')+'</button>';
   $('perRow').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>switchPeriod(b.dataset.p));
   $('perAdd').onclick=openNewPeriod;$('perTgt').onclick=openTargets;
@@ -1422,7 +1450,7 @@ function openNewPeriod(){
     if(!/^\d{4}-\d{1,2}$/.test(l)||!s||!e||e<s){toast(T('pLabelBad'));return}
     const [y,p]=l.split('-');const key=y+'-'+String(+p).padStart(2,'0');
     if(!S.periods[key])S.periods[key]={start:s,end:e,acct:Object.assign({},cp.acct),copied:true};
-    closeModal();S.cur=key;applyPeriod();savePeriods();autoSelect();update();openTargets();
+    closeModal();(async()=>{await snapNow();const ex=await IDB.get('p:'+key);S.cur=key;applyPeriod();S.srcs=ex?srcsFrom(ex):[];savePeriods();savePins();saveLast();autoSelect();update();openTargets()})();
   };
 }
 function openTargets(){
@@ -1460,7 +1488,7 @@ function update(){
   modeAuto();
   S.R=S.master?Core.compute(S.master,S.acct||{},rows,{dedupe:S.set.dedupe,start:Date.parse(S.set.start+'T00:00:00Z')}):null;
   S.P=Core.pace(S.set.start,S.set.days,S.set.today);
-  doAnim=true;renderHero();renderPeriods();renderSources();renderSettings();renderWarn();renderKpis();renderAttn();renderReps();renderAccounts();renderCatTab();if(S.tab==='plan')renderPlan();renderRegion();renderAudit();requestAnimationFrame(fit);
+  doAnim=true;renderHero();renderPeriods();renderSources();renderSettings();renderWarn();renderKpis();renderAttn();renderReps();renderAccounts();renderCatTab();if(S.tab==='plan')renderPlan();renderRegion();renderAudit();requestAnimationFrame(fit);scheduleSnap();
 }
 
 function tblOver(){let r=1;['repTbl','acTbl2','catTbl','plTbl'].forEach(id=>{const t=document.getElementById(id);if(!t||!t.parentElement)return;const c=t.parentElement.clientWidth,w=t.offsetWidth;if(c>0&&w>c+1)r=Math.min(r,c/w)});return r}
@@ -2289,7 +2317,7 @@ Object.assign(I18N.ar,{tabAdmin:'أدمن',admCatsT:'أهداف الكاتيجر
 Object.assign(I18N.en,{tabAdmin:'Admin',admCatsT:'Category targets',imgZoneT:'Upload the category table image',imgZoneH:'Drop the image here or click, or paste it with Ctrl+V. You review the numbers before adding.',catHint2:'You can also type a target directly, or paste two Excel columns: category, then target.',catClr:'Clear this period targets',admDlT:'Downloads and backup',bkSave:'Save a backup',bkLoad:'Restore a backup',bkNote:'A backup keeps sales, targets and contacts. Restore it in any browser or device.',bkBad:'This is not a backup file',bkOk:'Restored',noTgtYet:'No targets added yet',addedAt:'Added',dataAt:'Data',tgtAdded:'Targets added',fromImg:'from image',fromPaste:'paste',imgTitle:'Category targets from an image',imgRead:'Reading the image... (internet needed the first time)',imgFail:'Could not read the image',imgCheck:'Check the numbers before adding. You can edit any value.',imgSum:'Sum',imgDiff:'does not match the image Total, please check',imgNone:'No category names with numbers found. Try a clearer screenshot of the table.',imgSkip:'Ignored',imgAdd:'Add targets',cancelB:'Cancel',imgBtn:'Add targets from an image (or paste the image with Ctrl+V)',catCol:'Category',catHint:'Click a target cell to enter it, or paste two Excel columns: category, then target.',addToday:"+ Today's sales",unrec:'Could not recognize the file columns',shareW:'Store shares do not total 100%',filesB:'Files',tabReps:'Reps',tabAccts:'Accounts',tabCats:'Categories',tabRegion:'Northern Region',catShare:'Share',regName:'Northern Region · Modern Trade',regXls:'Region Excel',regPdf:'Region PDF',byAcc:'By account',byRep:'By rep'});
 function closeDrawer(){$('drawer').hidden=true}
 function openDrawer(){$('drawer').hidden=false}
-function showTab(k){document.body.classList.toggle('tab-plan',k==='plan');setTimeout(fit,30);if(k==='reps'&&S.tab!=='reps'){doAnim=true;try{renderReps()}catch(e){}}S.tab=k;['reps','accts','cats','region','plan','admin'].forEach(x=>{$('p-'+x).hidden=x!==k});if(k==='plan')renderPlan();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));store.set('dsr_tab',k)}
+function showTab(k){document.body.classList.toggle('tab-plan',k==='plan');setTimeout(fit,30);if(k==='reps'&&S.tab!=='reps'){doAnim=true;try{renderReps()}catch(e){}}S.tab=k;['reps','accts','cats','region','plan','admin'].forEach(x=>{$('p-'+x).hidden=x!==k});if(k==='plan')renderPlan();if(k==='admin')renderArchive();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));store.set('dsr_tab',k)}
 $('filesBtn').onclick=()=>showTab('admin');$('drClose').onclick=closeDrawer;
 $('drawer').onclick=e=>{if(e.target.id==='drawer')closeDrawer()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
@@ -2496,6 +2524,157 @@ async function planDo(i,how,btn){
   if(btn)btn.disabled=false;
 }
 
+
+/* ---------- Period archive: every period is kept under its own name in IndexedDB (no size limit) ---------- */
+const IDB=(()=>{let db;const open=()=>db||(db=new Promise((ok,no)=>{try{const r=indexedDB.open('dsr',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+  const tx=async(m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('kv',m),q=f(t.objectStore('kv'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})};
+  return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k)),keys:()=>tx('readonly',s=>s.getAllKeys())}})();
+const AX={ar:{t:'أرشيف الفترات',cur:'الحالية',closed:'مغلقة',saved:'محفوظة',open:'فتح',dl:'تنزيل',del:'حذف',close:'إنهاء الفترة وحفظها',closeNote:'تُحفظ الفترة باسمها بكل مبيعاتها وأهدافها وخطتها، وتبقى متاحة هنا دائمًا.',sales:'المبيعات',tgt:'الهدف',stores:'متجر',noData:'لا توجد بيانات مبيعات محفوظة',auto:'يُحفظ تلقائيًا بعد كل تحديث',savedAt:'آخر حفظ',confirmDel:'سيُحذف أرشيف الفترة',confirmQ:'هل أنت متأكد؟ لا يمكن التراجع.',yes:'نعم، احذف',no:'إلغاء',doneT:'تم حفظ الفترة',doneN:'محفوظة باسمها ويمكنك الرجوع لها من أدمن ← أرشيف الفترات.',newP:'إنشاء فترة جديدة',later:'لاحقًا',opened:'تم فتح الفترة',imp:'استيراد فترة',impBad:'ملف الفترة غير صالح',empty:'لا توجد فترات مؤرشفة بعد',rows:'سطر'},
+ en:{t:'Period archive',cur:'Current',closed:'Closed',saved:'Saved',open:'Open',dl:'Download',del:'Delete',close:'Finish period and save',closeNote:'The period is saved under its name with all its sales, targets and plan, and stays available here.',sales:'Sales',tgt:'Target',stores:'stores',noData:'No sales data saved',auto:'Saved automatically after every update',savedAt:'Last saved',confirmDel:'The archive of this period will be deleted',confirmQ:'Are you sure? This cannot be undone.',yes:'Yes, delete',no:'Cancel',doneT:'Period saved',doneN:'Saved under its name. Return to it from Admin > Period archive.',newP:'Create a new period',later:'Later',opened:'Period opened',imp:'Import a period',impBad:'Invalid period file',empty:'No archived periods yet',rows:'rows'}};
+const AXT=k=>AX[lang][k];
+function snapOf(label,srcs){
+  const p=S.periods[label]||{},R=(label===S.cur)?S.R:null,t=R&&R.total;
+  const list=(srcs||S.srcs).filter(s=>!s.builtin).map(s=>({file:s.file,sheet:s.sheet,addon:!!s.addon,include:s.include!==false,manual:!!s.manual,isMasterFile:!!s.isMasterFile,per:s.per,at:s.at,batch:s.batch||0,rows:s.data.rows.map(r=>[r.code,r.val,r.cat,r.inv,r.date])}));
+  return{v:1,label,savedAt:new Date().toISOString(),closed:!!p.closed,closedAt:p.closedAt||null,start:p.start,end:p.end,acct:p.acct,cat:p.cat||null,catAt:p.catAt||null,catSrc:p.catSrc||null,plan:p.plan||null,
+    meta:{bill:t?t.bill:0,target:t?t.target:0,pct:t?t.pct:null,stores:t?t.n:0,reps:R?R.reps.length:0,rows:list.reduce((a,s)=>a+s.rows.length,0)},srcs:list};
+}
+const srcsFrom=sn=>(sn.srcs||[]).map(x=>({id:nextId++,file:x.file,sheet:x.sheet,addon:x.addon,include:x.include,manual:x.manual,isMasterFile:x.isMasterFile,per:x.per,at:x.at,order:x.addon?0:nextId,batch:x.batch||0,restored:true,data:{rows:x.rows.map(r=>({code:r[0],val:r[1],cat:r[2],inv:r[3],date:r[4]})),hasCat:x.rows.some(r=>r[2]),hasInv:x.rows.some(r=>r[3])}}));
+let _snapT;
+async function snapNow(label,srcs){try{const sn=snapOf(label||S.cur,srcs);if(!sn.srcs.length&&!(await IDB.get('p:'+sn.label)))return;if(label&&label!==S.cur){const old=await IDB.get('p:'+label);if(old&&old.meta)sn.meta=old.meta}await IDB.set('p:'+sn.label,sn);return sn}catch(e){console.warn('archive',e)}}
+function scheduleSnap(){clearTimeout(_snapT);_snapT=setTimeout(()=>{snapNow().then(()=>{scheduleCloud();if(S.tab==='admin')renderArchive()})},700)}
+window.addEventListener('pagehide',()=>{try{snapNow()}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){try{snapNow().then(()=>cloudPush())}catch(e){}}});
+/* restore from the archive after load */
+async function archiveBoot(){
+  try{
+    const sn=await IDB.get('p:'+S.cur);
+    if(sn&&sn.srcs&&sn.srcs.length){
+      const have=S.srcs.reduce((a,s)=>a+s.data.rows.length,0),inc=sn.srcs.reduce((a,s)=>a+s.rows.length,0);
+      if(!have||inc>=have){
+        S.srcs=srcsFrom(sn);autoSelect();update();
+      }
+    }
+    if(S.periods[S.cur]&&sn){const p=S.periods[S.cur];if(!p.cat&&sn.cat){p.cat=sn.cat;p.catAt=sn.catAt;p.catSrc=sn.catSrc}if(!p.plan&&sn.plan)p.plan=sn.plan;if(sn.closed&&!p.closed){p.closed=true;p.closedAt=sn.closedAt}}
+    await snapNow();
+  }catch(e){console.warn('archiveBoot',e)}
+  renderArchive();
+}
+async function openArchived(label){
+  try{
+    await snapNow();
+    const sn=await IDB.get('p:'+label);
+    if(!S.periods[label]&&sn)S.periods[label]={start:sn.start,end:sn.end,acct:sn.acct||{},cat:sn.cat||undefined,catAt:sn.catAt||undefined,catSrc:sn.catSrc||undefined,plan:sn.plan||undefined,closed:sn.closed||undefined};
+    S.cur=label;applyPeriod();
+    S.srcs=sn?srcsFrom(sn):[];
+    savePeriods();autoSelect();saveLast();savePins();update();toast(AXT('opened')+' '+plab(label));renderArchive();
+  }catch(e){console.error(e);toast(esc(e.message||e))}
+}
+async function renderArchive(){
+  const box=$('admArch');if(!box)return;
+  let snaps={};try{for(const k of await IDB.keys()){if(String(k).startsWith('p:'))snaps[String(k).slice(2)]=await IDB.get(k)}}catch(e){}
+  const labels=[...new Set(Object.keys(S.periods).concat(Object.keys(snaps)))].sort().reverse();
+  let h='<div class="ah"><b>'+AXT('t')+'</b><small>'+AXT('auto')+'</small></div>';
+  const curP=S.periods[S.cur]||{};
+  h+='<div class="cl-row" id="cloudSt"></div><div class="ar-close"><div><b>'+plab(S.cur)+'</b> · '+esc(curP.start||'')+' → '+esc(curP.end||'')+(curP.closed?' · <span class="ar-tag ok">'+AXT('closed')+'</span>':'')+'<div class="ahint">'+AXT('closeNote')+'</div></div><button type="button" class="btn primary" id="arClose">'+AXT('close')+'</button></div>';
+  h+='<div class="ar-list">'+(labels.length?labels.map(l=>{
+    const p=S.periods[l]||{},sn=snaps[l],m=sn&&sn.meta,isC=l===S.cur;
+    const bill=isC&&S.R?S.R.total.bill:(m?m.bill:0),tg=isC&&S.R?S.R.total.target:(m?m.target:0),pc=tg>0?bill/tg:null;
+    return '<div class="ar-row'+(isC?' cur':'')+'"><div class="ar-n"><b>'+plab(l)+'</b><small>'+esc(p.start||sn&&sn.start||'')+' → '+esc(p.end||sn&&sn.end||'')+'</small></div>'
+     +'<div class="ar-s">'+(bill||m&&m.rows?'<span>'+AXT('sales')+' <b>'+fmt(bill)+'</b></span><span>'+AXT('tgt')+' <b>'+fmt(tg)+'</b></span><span class="ar-p">'+(pc==null?'-':fmtP(pc))+'</span>':'<span class="hint">'+AXT('noData')+'</span>')+'</div>'
+     +'<div class="ar-m">'+(isC?'<span class="ar-tag cur">'+AXT('cur')+'</span>':'')+((p.closed||sn&&sn.closed)?'<span class="ar-tag ok">'+AXT('closed')+'</span>':'<span class="ar-tag">'+AXT('saved')+'</span>')+(sn?'<small>'+AXT('savedAt')+' '+fmtAt(sn.savedAt)+'</small>':'')+'</div>'
+     +'<div class="ar-a">'+(isC?'':'<button type="button" class="btn sm primary" data-aopen="'+esc(l)+'">'+AXT('open')+'</button>')+(sn?'<button type="button" class="btn sm" data-adl="'+esc(l)+'">'+AXT('dl')+'</button>':'')+(isC?'':'<button type="button" class="btn sm" data-adel="'+esc(l)+'">'+AXT('del')+'</button>')+'</div></div>'
+  }).join(''):'<div class="hint">'+AXT('empty')+'</div>')+'</div>'
+   +'<div class="abtns"><label class="btn sm" for="arImp" style="cursor:pointer">'+AXT('imp')+'</label><input type="file" id="arImp" accept=".json,application/json" hidden></div>';
+  box.innerHTML=h;renderCloudStatus();
+  $('arClose').onclick=closePeriod;
+  box.querySelectorAll('[data-aopen]').forEach(b=>b.onclick=()=>openArchived(b.dataset.aopen));
+  box.querySelectorAll('[data-adl]').forEach(b=>b.onclick=async()=>{const l=b.dataset.adl;if(l===S.cur)await snapNow();const sn=await IDB.get('p:'+l);if(!sn)return;const r=await saveFile('DSR period '+l+'.json',new Blob([JSON.stringify({app:'dsr-period',snap:sn})],{type:'application/json'}));if(r==='ok')toast(T('saved'))});
+  box.querySelectorAll('[data-adel]').forEach(b=>b.onclick=()=>{const l=b.dataset.adel;modal('<h3>'+AXT('confirmDel')+' '+plab(l)+'</h3><div class="hint">'+AXT('confirmQ')+'</div><div class="sd-btns"><button class="btn primary" type="button" id="adY" style="background:#E5484D">'+AXT('yes')+'</button><button class="btn" type="button" id="adN">'+AXT('no')+'</button></div>');$('adN').onclick=closeModal;$('adY').onclick=async()=>{try{await IDB.del('p:'+l)}catch(e){}if(l!==S.cur){delete S.periods[l];savePeriods()}closeModal();update();renderArchive()}});
+  $('arImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());const sn=j&&j.snap;if(!sn||!sn.label||!Array.isArray(sn.srcs))throw new Error(AXT('impBad'));await IDB.set('p:'+sn.label,sn);if(!S.periods[sn.label])S.periods[sn.label]={start:sn.start,end:sn.end,acct:sn.acct||{},cat:sn.cat||undefined,catAt:sn.catAt||undefined,catSrc:sn.catSrc||undefined,plan:sn.plan||undefined,closed:sn.closed||undefined};savePeriods();update();renderArchive();toast(T('saved'))}catch(x){toast(esc(x.message||x))}};
+}
+async function closePeriod(){
+  const p=S.periods[S.cur];if(!p)return;p.closed=true;p.closedAt=new Date().toISOString();savePeriods();
+  const sn=await snapNow();update();renderArchive();
+  modal('<h3>'+AXT('doneT')+' · '+plab(S.cur)+'</h3><div class="hint">'+AXT('doneN')+'</div><div class="hint" style="margin-top:6px">'+AXT('sales')+' <b>'+fmt(sn?sn.meta.bill:0)+'</b> / '+AXT('tgt')+' <b>'+fmt(sn?sn.meta.target:0)+'</b></div><div class="sd-btns"><button class="btn primary" type="button" id="cpNew">'+AXT('newP')+'</button><button class="btn" type="button" id="cpX">'+AXT('later')+'</button></div>');
+  $('cpX').onclick=closeModal;$('cpNew').onclick=()=>{closeModal();openNewPeriod()};
+}
+
+
+/* ---------- Cloud sync: on the hosted page everything is also kept in the owner's private database ---------- */
+const Cloud={db:null,uid:null,base:'',q:Promise.resolve(),last:{},status:'',at:''};
+const cloudQ=f=>{const r=Cloud.q.then(f);Cloud.q=r.catch(()=>{});return r};
+const hashS=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return s.length+':'+h};
+const CHK=80000,ckey=k=>String(k).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_'),cdoc=n=>Cloud.db.doc(Cloud.base+n);
+const hashOf=v=>{if(v==null)return '';if(typeof v==='string')return hashS(v);const c=Object.assign({},v);delete c.savedAt;return hashS(JSON.stringify(c))};
+function lsBlob(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^dsr_/.test(k)&&!/^(dsr_last|dsr_pins|dsr_cts|dsr_v19|dsr_v22)$/.test(k))o[k]=localStorage.getItem(k)}return JSON.stringify(o)}
+async function localVal(k){return k==='ls'?lsBlob():await IDB.get(k)}
+async function cloudInit(){
+  if(Cloud.db)return true;
+  try{
+    if(!window.claude||!window.claude.use)return false;
+    const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    if(!db||!user)return false;const id=await user.id();if(!id)return false;
+    Cloud.db=db;Cloud.uid=id;Cloud.base='data/users/'+id+'/';return true;
+  }catch(e){return false}
+}
+async function cloudPut(key,str){const k=ckey(key),n=Math.max(1,Math.ceil(str.length/CHK));for(let i=0;i<n;i++)await cdoc('b_'+k+'_'+i).set({s:str.slice(i*CHK,(i+1)*CHK)});const ts=Date.now();await cdoc('m_'+k).set({n,len:str.length,ts});return ts}
+async function cloudGet(key){const k=ckey(key),m=await cdoc('m_'+k).get();if(!m.exists)return null;const n=m.data().n;let s='';for(let i=0;i<n;i++){const d=await cdoc('b_'+k+'_'+i).get();if(!d.exists)return null;s+=d.data().s}return s}
+function cloudPull(){
+  return cloudQ(async()=>{
+    try{
+      if(!await cloudInit())return false;
+      const idx=await cdoc('m_index').get();if(!idx.exists){Cloud.status='ok';return false}
+      const keys=idx.data().keys||{},cts=store.get('dsr_cts')||{};let applied=false;
+      const order=Object.keys(keys).sort((a,b)=>(a==='ls'?-1:1)-(b==='ls'?-1:1));
+      for(const k of order){
+        if((cts[k]||0)>=keys[k]){Cloud.last[k]=hashOf(await localVal(k));continue}
+        const s=await cloudGet(k);if(s==null)continue;
+        if(k==='ls'){const o=JSON.parse(s);Object.keys(o).forEach(x=>{try{localStorage.setItem(x,o[x])}catch(e){}})}
+        else await IDB.set(k,JSON.parse(s));
+        cts[k]=keys[k];applied=true;
+      }
+      store.set('dsr_cts',cts);Cloud.status='ok';return applied;
+    }catch(e){console.warn('cloudPull',e);Cloud.status='err';return false}
+  });
+}
+function cloudPush(force){
+  return cloudQ(async()=>{
+    try{
+      if(!await cloudInit()){renderCloudStatus();return}
+      const idx=await cdoc('m_index').get(),keys=idx.exists?(idx.data().keys||{}):{},cts=store.get('dsr_cts')||{};
+      const jobs=['ls','p:'+S.cur];
+      for(const k of await IDB.keys())if(String(k).startsWith('p:')&&!jobs.includes(k)&&!keys[k])jobs.push(String(k));
+      let changed=false;
+      for(const k of jobs){
+        const v=await localVal(k);if(v==null)continue;const h=hashOf(v);
+        if(!force&&Cloud.last[k]===h)continue;
+        const ts=await cloudPut(k,typeof v==='string'?v:JSON.stringify(v));Cloud.last[k]=h;keys[k]=ts;cts[k]=ts;changed=true;
+      }
+      if(changed){await cdoc('m_index').set({keys});store.set('dsr_cts',cts)}
+      Cloud.status='ok';Cloud.at=new Date().toISOString();
+    }catch(e){console.warn('cloudPush',e);Cloud.status='err:'+((e&&e.code)||'')}
+    renderCloudStatus();
+  });
+}
+let _cloudT;const scheduleCloud=()=>{clearTimeout(_cloudT);_cloudT=setTimeout(()=>cloudPush(),3500)};
+function renderCloudStatus(){
+  const el=$('cloudSt');if(!el)return;
+  const ar=lang==='ar';
+  if(Cloud.db&&Cloud.status.startsWith('err'))el.innerHTML='<span class="cl bad">☁ '+(ar?'تعذّرت المزامنة السحابية — البيانات محفوظة محليًا':'Cloud sync failed — data kept locally')+'</span>';
+  else if(Cloud.db)el.innerHTML='<span class="cl ok">☁ '+(ar?'مزامنة سحابية مفعّلة':'Cloud sync on')+(Cloud.at?' · '+(ar?'آخر مزامنة':'last')+' '+fmtAt(Cloud.at):'')+'</span><button type="button" class="btn sm" id="cloudNow">'+(ar?'مزامنة الآن':'Sync now')+'</button>';
+  else el.innerHTML='<span class="cl">'+(ar?'💾 حفظ محلي داخل هذا المتصفح فقط — افتح الرابط على Claude للمزامنة السحابية، أو خذ نسخة احتياطية':'💾 Saved in this browser only — open the Claude link for cloud sync, or take a backup')+'</span>';
+  const b=$('cloudNow');if(b)b.onclick=()=>{b.disabled=true;snapNow().then(()=>cloudPush(true))};
+}
+async function cloudBoot(){
+  try{
+    if(!await cloudInit()){renderCloudStatus();return}
+    const applied=await cloudPull();
+    if(applied){location.reload();return}
+    await snapNow();await cloudPush();
+  }catch(e){console.warn(e)}
+  renderCloudStatus();
+}
+
 /* ---------- Admin page wiring ---------- */
 (function(){
   const af=$('admFiles');if(af){af.appendChild($('loadCard'));af.appendChild($('auditCard'))}
@@ -2505,11 +2684,12 @@ async function planDo(i,how,btn){
   ['dragleave','drop'].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.remove('over')}));
   z.addEventListener('drop',e=>{const f=[...e.dataTransfer.files].find(x=>/^image\//.test(x.type));if(f)readCatImage(f)});
   $('catClr').onclick=()=>{const p=S.periods[S.cur];p.cat={};delete p.catAt;delete p.catSrc;savePeriods();renderCatTbl();renderCatTab();toast(T('saved'))};
-  $('bkSave').onclick=async()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^dsr_/.test(k))o[k]=localStorage.getItem(k)}
-    const d=new Date(),zz=n=>String(n).padStart(2,'0');const r=await saveFile('DSR backup '+d.getFullYear()+'-'+zz(d.getMonth()+1)+'-'+zz(d.getDate())+'.json',new Blob([JSON.stringify({app:'dsr',at:d.toISOString(),data:o})],{type:'application/json'}));if(r==='ok')toast(T('saved'))};
-  $('bkIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j||j.app!=='dsr'||!j.data)throw new Error(T('bkBad'));Object.keys(j.data).forEach(k=>{if(/^dsr_/.test(k))localStorage.setItem(k,j.data[k])});toast(T('bkOk'));setTimeout(()=>location.reload(),700)}catch(x){toast(esc(x.message||x))}};
+  $('bkSave').onclick=async()=>{const o={},ar={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^dsr_/.test(k))o[k]=localStorage.getItem(k)}
+    try{await snapNow();for(const k of await IDB.keys())if(String(k).startsWith('p:'))ar[k]=await IDB.get(k)}catch(e){}
+    const d=new Date(),zz=n=>String(n).padStart(2,'0');const r=await saveFile('DSR backup '+d.getFullYear()+'-'+zz(d.getMonth()+1)+'-'+zz(d.getDate())+'.json',new Blob([JSON.stringify({app:'dsr',at:d.toISOString(),data:o,archive:ar})],{type:'application/json'}));if(r==='ok')toast(T('saved'))};
+  $('bkIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j||j.app!=='dsr'||!j.data)throw new Error(T('bkBad'));Object.keys(j.data).forEach(k=>{if(/^dsr_/.test(k))localStorage.setItem(k,j.data[k])});if(j.archive)for(const k in j.archive)await IDB.set(k,j.archive[k]);toast(T('bkOk'));setTimeout(()=>location.reload(),700)}catch(x){toast(esc(x.message||x))}};
 })();
-heroWaves();applyLang();autoSelect();update();showTab(store.get('dsr_tab')||'reps');
+heroWaves();applyLang();autoSelect();update();showTab(store.get('dsr_tab')||'reps');archiveBoot().then(cloudBoot);
 </script>
 </body>
 </html>
