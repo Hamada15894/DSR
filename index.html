@@ -2689,24 +2689,25 @@ async function afWrite(){if(!AF.h)return;try{if(await AF.h.queryPermission({mode
   const w=await AF.h.createWritable();await w.write(await afBlob());await w.close();AF.at=new Date().toISOString();AF.need=false;AF.err=false}catch(e){AF.err=true;console.warn('af',e)}renderAF()}
 const scheduleAF=()=>{if(!AF.h)return;clearTimeout(AF.t);AF.t=setTimeout(afWrite,2500)};
 async function afLink(){try{const h=await window.showSaveFilePicker({suggestedName:'DSR-auto-backup.json',types:[{description:'JSON',accept:{'application/json':['.json']}}]});AF.h=h;await IDB.set('fh',h);await afWrite();toast(lang==='ar'?'تم ربط الملف — يُحدَّث تلقائيًا':'File linked — updates automatically')}catch(e){if(e&&e.name!=='AbortError')toast(esc(e.message||e))}}
+async function afOpen(){try{const [h]=await window.showOpenFilePicker({types:[{description:'JSON',accept:{'application/json':['.json']}}]});if(await h.requestPermission({mode:'readwrite'})!=='granted')return;const j=JSON.parse(await(await h.getFile()).text());AF.h=h;await IDB.set('fh',h);await restoreJSON(j)}catch(e){if(e&&e.name!=='AbortError')toast(esc(e.message||e))}}
 async function afRestore(){try{const h=AF.h;if(await h.requestPermission({mode:'readwrite'})!=='granted')return;const j=JSON.parse(await(await h.getFile()).text());await restoreJSON(j)}catch(e){toast(esc(e.message||e))}}
 async function restoreJSON(j){if(!j||j.app!=='dsr'||!j.data)throw new Error(T('bkBad'));Object.keys(j.data).forEach(k=>{if(/^dsr_/.test(k))localStorage.setItem(k,j.data[k])});if(j.archive)for(const k in j.archive)await IDB.set(k,j.archive[k]);toast(T('bkOk'));setTimeout(()=>location.reload(),700)}
 function renderAF(){
   const el=$('afSt');if(!el)return;const ar=lang==='ar';let h='';
   if(!afOK())h='<span class="cl">'+(ar?'⚠ هذا المتصفح لا يدعم الحفظ التلقائي في ملف — استخدم Chrome أو Edge':'Auto-save to file needs Chrome or Edge')+'</span>';
-  else if(!AF.h)h='<span class="cl">'+(ar?'📁 ملف نسخ تلقائي غير مربوط — اربطه مرة واحدة لتحفظ بياناتك خارج المتصفح':'📁 No auto-backup file linked')+'</span><button type="button" class="btn sm" id="afLink">'+(ar?'ربط ملف النسخ التلقائي':'Link backup file')+'</button>';
+  else if(!AF.h)h='<span class="cl">'+(ar?'📁 ملف نسخ تلقائي غير مربوط — اربطه مرة واحدة لتحفظ بياناتك خارج المتصفح':'📁 No auto-backup file linked')+'</span><button type="button" class="btn sm" id="afLink">'+(ar?'ربط ملف جديد':'Link new file')+'</button><button type="button" class="btn sm" id="afOpen">'+(ar?'فتح ملف نسخة موجود واسترجاعه':'Open existing backup & restore')+'</button>';
   else h='<span class="cl '+(AF.err?'bad':AF.need?'':'ok')+'">📁 '+(AF.err?(ar?'تعذّر الحفظ في الملف':'File write failed'):AF.need?(ar?'الملف مربوط — اضغط للسماح بالكتابة':'Linked — click to allow writing'):(ar?'نسخة تلقائية في الملف: '+AF.h.name+(AF.at?' · '+fmtAt(AF.at):''):'Auto-backup: '+AF.h.name))+'</span><button type="button" class="btn sm" id="afNow">'+(AF.need?(ar?'سماح وحفظ':'Allow & save'):(ar?'حفظ الآن':'Save now'))+'</button><button type="button" class="btn sm" id="afLink">'+(ar?'تغيير الملف':'Change file')+'</button>';
   if(AF.persist!=null)h+='<span class="cl '+(AF.persist?'ok':'')+'">'+(AF.persist?(ar?'🔒 تخزين المتصفح مثبّت':'🔒 Browser storage persistent'):(ar?'تخزين المتصفح غير مضمون':'Browser storage not guaranteed'))+'</span>';
-  el.innerHTML=h;const l=$('afLink');if(l)l.onclick=afLink;const n=$('afNow');if(n)n.onclick=async()=>{if(AF.need)await AF.h.requestPermission({mode:'readwrite'});afWrite()};
+  el.innerHTML=h;const l=$('afLink');if(l)l.onclick=afLink;const o=$('afOpen');if(o)o.onclick=afOpen;const n=$('afNow');if(n)n.onclick=async()=>{if(AF.need)await AF.h.requestPermission({mode:'readwrite'});afWrite()};
 }
 async function afBoot(){
   try{if(navigator.storage&&navigator.storage.persist){AF.persist=(await navigator.storage.persisted())||(await navigator.storage.persist())}}catch(e){}
   try{AF.h=(await IDB.get('fh'))||null}catch(e){}
   renderAF();
   try{const has=snapOf(S.cur).srcs.length>0;
-    if(!has&&AF.h&&!document.getElementById('afBan')){const d=document.createElement('div');d.id='afBan';const ar=lang==='ar';
-      d.innerHTML='<span>'+(ar?'لا توجد مبيعات محفوظة في هذا المتصفح، لكن لديك ملف نسخ تلقائي مربوط.':'No sales stored in this browser, but a backup file is linked.')+'</span><button type="button" class="btn sm pri" id="afBanGo">'+(ar?'استرجاع من الملف':'Restore from file')+'</button><button type="button" class="btn sm" id="afBanX">×</button>';
-      document.body.appendChild(d);$('afBanGo').onclick=afRestore;$('afBanX').onclick=()=>d.remove()}}catch(e){}
+    if(!has&&(AF.h||afOK())&&!document.getElementById('afBan')){const d=document.createElement('div');d.id='afBan';const ar=lang==='ar';
+      d.innerHTML='<span>'+(AF.h?(ar?'لا توجد مبيعات محفوظة في هذا المتصفح، لكن لديك ملف نسخ تلقائي مربوط.':'No sales stored here, but a backup file is linked.'):(ar?'لا توجد بيانات في هذه الصفحة. اختر ملف النسخة الاحتياطية (DSR-auto-backup.json) لاسترجاعها.':'No data on this page. Pick your backup file to restore.'))+'</span><button type="button" class="btn sm pri" id="afBanGo">'+(AF.h?(ar?'استرجاع من الملف':'Restore from file'):(ar?'اختيار ملف النسخة':'Pick backup file'))+'</button><button type="button" class="btn sm" id="afBanX">×</button>';
+      document.body.appendChild(d);$('afBanGo').onclick=AF.h?afRestore:afOpen;$('afBanX').onclick=()=>d.remove()}}catch(e){}
 }
 
 /* ---------- Admin page wiring ---------- */
