@@ -261,6 +261,9 @@ table.dt{font-size:14px!important}
 .cl-row .cl{padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted)}
 .cl-row .cl.ok{background:rgba(20,165,127,.3);color:#CFF7E3}.cl-row .cl.bad{background:rgba(229,72,77,.3);color:#FFD3D6}
 </style>
+<style id="v35">
+#afBan{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;background:#0B2A5B;border:1px solid #F5B942;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:13px}
+</style>
 </head>
 <body>
 <div class="bgw" id="bgw" aria-hidden="true"></div>
@@ -2541,9 +2544,9 @@ function snapOf(label,srcs){
 const srcsFrom=sn=>(sn.srcs||[]).map(x=>({id:nextId++,file:x.file,sheet:x.sheet,addon:x.addon,include:x.include,manual:x.manual,isMasterFile:x.isMasterFile,per:x.per,at:x.at,order:x.addon?0:nextId,batch:x.batch||0,restored:true,data:{rows:x.rows.map(r=>({code:r[0],val:r[1],cat:r[2],inv:r[3],date:r[4]})),hasCat:x.rows.some(r=>r[2]),hasInv:x.rows.some(r=>r[3])}}));
 let _snapT;
 async function snapNow(label,srcs){try{const sn=snapOf(label||S.cur,srcs);if(!sn.srcs.length&&!(await IDB.get('p:'+sn.label)))return;if(label&&label!==S.cur){const old=await IDB.get('p:'+label);if(old&&old.meta)sn.meta=old.meta}await IDB.set('p:'+sn.label,sn);return sn}catch(e){console.warn('archive',e)}}
-function scheduleSnap(){clearTimeout(_snapT);_snapT=setTimeout(()=>{snapNow().then(()=>{scheduleCloud();if(S.tab==='admin')renderArchive()})},700)}
+function scheduleSnap(){clearTimeout(_snapT);_snapT=setTimeout(()=>{snapNow().then(()=>{scheduleCloud();scheduleAF();if(S.tab==='admin')renderArchive()})},700)}
 window.addEventListener('pagehide',()=>{try{snapNow()}catch(e){}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){try{snapNow().then(()=>cloudPush())}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){try{scheduleAF();snapNow().then(()=>cloudPush())}catch(e){}}});
 /* restore from the archive after load */
 async function archiveBoot(){
   try{
@@ -2575,7 +2578,7 @@ async function renderArchive(){
   const labels=[...new Set(Object.keys(S.periods).concat(Object.keys(snaps)))].sort().reverse();
   let h='<div class="ah"><b>'+AXT('t')+'</b><small>'+AXT('auto')+'</small></div>';
   const curP=S.periods[S.cur]||{};
-  h+='<div class="cl-row" id="cloudSt"></div><div class="ar-close"><div><b>'+plab(S.cur)+'</b> · '+esc(curP.start||'')+' → '+esc(curP.end||'')+(curP.closed?' · <span class="ar-tag ok">'+AXT('closed')+'</span>':'')+'<div class="ahint">'+AXT('closeNote')+'</div></div><button type="button" class="btn primary" id="arClose">'+AXT('close')+'</button></div>';
+  h+='<div class="cl-row" id="cloudSt"></div><div class="cl-row" id="afSt"></div><div class="ar-close"><div><b>'+plab(S.cur)+'</b> · '+esc(curP.start||'')+' → '+esc(curP.end||'')+(curP.closed?' · <span class="ar-tag ok">'+AXT('closed')+'</span>':'')+'<div class="ahint">'+AXT('closeNote')+'</div></div><button type="button" class="btn primary" id="arClose">'+AXT('close')+'</button></div>';
   h+='<div class="ar-list">'+(labels.length?labels.map(l=>{
     const p=S.periods[l]||{},sn=snaps[l],m=sn&&sn.meta,isC=l===S.cur;
     const bill=isC&&S.R?S.R.total.bill:(m?m.bill:0),tg=isC&&S.R?S.R.total.target:(m?m.target:0),pc=tg>0?bill/tg:null;
@@ -2585,7 +2588,7 @@ async function renderArchive(){
      +'<div class="ar-a">'+(isC?'':'<button type="button" class="btn sm primary" data-aopen="'+esc(l)+'">'+AXT('open')+'</button>')+(sn?'<button type="button" class="btn sm" data-adl="'+esc(l)+'">'+AXT('dl')+'</button>':'')+(isC?'':'<button type="button" class="btn sm" data-adel="'+esc(l)+'">'+AXT('del')+'</button>')+'</div></div>'
   }).join(''):'<div class="hint">'+AXT('empty')+'</div>')+'</div>'
    +'<div class="abtns"><label class="btn sm" for="arImp" style="cursor:pointer">'+AXT('imp')+'</label><input type="file" id="arImp" accept=".json,application/json" hidden></div>';
-  box.innerHTML=h;renderCloudStatus();
+  box.innerHTML=h;renderCloudStatus();renderAF();
   $('arClose').onclick=closePeriod;
   box.querySelectorAll('[data-aopen]').forEach(b=>b.onclick=()=>openArchived(b.dataset.aopen));
   box.querySelectorAll('[data-adl]').forEach(b=>b.onclick=async()=>{const l=b.dataset.adl;if(l===S.cur)await snapNow();const sn=await IDB.get('p:'+l);if(!sn)return;const r=await saveFile('DSR period '+l+'.json',new Blob([JSON.stringify({app:'dsr-period',snap:sn})],{type:'application/json'}));if(r==='ok')toast(T('saved'))});
@@ -2675,6 +2678,37 @@ async function cloudBoot(){
   renderCloudStatus();
 }
 
+
+/* ---------- Auto-backup file: the browser keeps writing a backup file the user picked once ---------- */
+const AF={h:null,t:null,at:'',need:false,err:false,persist:null};
+const afOK=()=>typeof window.showSaveFilePicker==='function';
+async function afBlob(){const o={},ar={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^dsr_/.test(k))o[k]=localStorage.getItem(k)}
+  try{await snapNow();for(const k of await IDB.keys())if(String(k).startsWith('p:'))ar[k]=await IDB.get(k)}catch(e){}
+  return JSON.stringify({app:'dsr',at:new Date().toISOString(),data:o,archive:ar})}
+async function afWrite(){if(!AF.h)return;try{if(await AF.h.queryPermission({mode:'readwrite'})!=='granted'){AF.need=true;renderAF();return}
+  const w=await AF.h.createWritable();await w.write(await afBlob());await w.close();AF.at=new Date().toISOString();AF.need=false;AF.err=false}catch(e){AF.err=true;console.warn('af',e)}renderAF()}
+const scheduleAF=()=>{if(!AF.h)return;clearTimeout(AF.t);AF.t=setTimeout(afWrite,2500)};
+async function afLink(){try{const h=await window.showSaveFilePicker({suggestedName:'DSR-auto-backup.json',types:[{description:'JSON',accept:{'application/json':['.json']}}]});AF.h=h;await IDB.set('fh',h);await afWrite();toast(lang==='ar'?'تم ربط الملف — يُحدَّث تلقائيًا':'File linked — updates automatically')}catch(e){if(e&&e.name!=='AbortError')toast(esc(e.message||e))}}
+async function afRestore(){try{const h=AF.h;if(await h.requestPermission({mode:'readwrite'})!=='granted')return;const j=JSON.parse(await(await h.getFile()).text());await restoreJSON(j)}catch(e){toast(esc(e.message||e))}}
+async function restoreJSON(j){if(!j||j.app!=='dsr'||!j.data)throw new Error(T('bkBad'));Object.keys(j.data).forEach(k=>{if(/^dsr_/.test(k))localStorage.setItem(k,j.data[k])});if(j.archive)for(const k in j.archive)await IDB.set(k,j.archive[k]);toast(T('bkOk'));setTimeout(()=>location.reload(),700)}
+function renderAF(){
+  const el=$('afSt');if(!el)return;const ar=lang==='ar';let h='';
+  if(!afOK())h='<span class="cl">'+(ar?'⚠ هذا المتصفح لا يدعم الحفظ التلقائي في ملف — استخدم Chrome أو Edge':'Auto-save to file needs Chrome or Edge')+'</span>';
+  else if(!AF.h)h='<span class="cl">'+(ar?'📁 ملف نسخ تلقائي غير مربوط — اربطه مرة واحدة لتحفظ بياناتك خارج المتصفح':'📁 No auto-backup file linked')+'</span><button type="button" class="btn sm" id="afLink">'+(ar?'ربط ملف النسخ التلقائي':'Link backup file')+'</button>';
+  else h='<span class="cl '+(AF.err?'bad':AF.need?'':'ok')+'">📁 '+(AF.err?(ar?'تعذّر الحفظ في الملف':'File write failed'):AF.need?(ar?'الملف مربوط — اضغط للسماح بالكتابة':'Linked — click to allow writing'):(ar?'نسخة تلقائية في الملف: '+AF.h.name+(AF.at?' · '+fmtAt(AF.at):''):'Auto-backup: '+AF.h.name))+'</span><button type="button" class="btn sm" id="afNow">'+(AF.need?(ar?'سماح وحفظ':'Allow & save'):(ar?'حفظ الآن':'Save now'))+'</button><button type="button" class="btn sm" id="afLink">'+(ar?'تغيير الملف':'Change file')+'</button>';
+  if(AF.persist!=null)h+='<span class="cl '+(AF.persist?'ok':'')+'">'+(AF.persist?(ar?'🔒 تخزين المتصفح مثبّت':'🔒 Browser storage persistent'):(ar?'تخزين المتصفح غير مضمون':'Browser storage not guaranteed'))+'</span>';
+  el.innerHTML=h;const l=$('afLink');if(l)l.onclick=afLink;const n=$('afNow');if(n)n.onclick=async()=>{if(AF.need)await AF.h.requestPermission({mode:'readwrite'});afWrite()};
+}
+async function afBoot(){
+  try{if(navigator.storage&&navigator.storage.persist){AF.persist=(await navigator.storage.persisted())||(await navigator.storage.persist())}}catch(e){}
+  try{AF.h=(await IDB.get('fh'))||null}catch(e){}
+  renderAF();
+  try{const has=snapOf(S.cur).srcs.length>0;
+    if(!has&&AF.h&&!document.getElementById('afBan')){const d=document.createElement('div');d.id='afBan';const ar=lang==='ar';
+      d.innerHTML='<span>'+(ar?'لا توجد مبيعات محفوظة في هذا المتصفح، لكن لديك ملف نسخ تلقائي مربوط.':'No sales stored in this browser, but a backup file is linked.')+'</span><button type="button" class="btn sm pri" id="afBanGo">'+(ar?'استرجاع من الملف':'Restore from file')+'</button><button type="button" class="btn sm" id="afBanX">×</button>';
+      document.body.appendChild(d);$('afBanGo').onclick=afRestore;$('afBanX').onclick=()=>d.remove()}}catch(e){}
+}
+
 /* ---------- Admin page wiring ---------- */
 (function(){
   const af=$('admFiles');if(af){af.appendChild($('loadCard'));af.appendChild($('auditCard'))}
@@ -2687,9 +2721,9 @@ async function cloudBoot(){
   $('bkSave').onclick=async()=>{const o={},ar={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^dsr_/.test(k))o[k]=localStorage.getItem(k)}
     try{await snapNow();for(const k of await IDB.keys())if(String(k).startsWith('p:'))ar[k]=await IDB.get(k)}catch(e){}
     const d=new Date(),zz=n=>String(n).padStart(2,'0');const r=await saveFile('DSR backup '+d.getFullYear()+'-'+zz(d.getMonth()+1)+'-'+zz(d.getDate())+'.json',new Blob([JSON.stringify({app:'dsr',at:d.toISOString(),data:o,archive:ar})],{type:'application/json'}));if(r==='ok')toast(T('saved'))};
-  $('bkIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j||j.app!=='dsr'||!j.data)throw new Error(T('bkBad'));Object.keys(j.data).forEach(k=>{if(/^dsr_/.test(k))localStorage.setItem(k,j.data[k])});if(j.archive)for(const k in j.archive)await IDB.set(k,j.archive[k]);toast(T('bkOk'));setTimeout(()=>location.reload(),700)}catch(x){toast(esc(x.message||x))}};
+  $('bkIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await restoreJSON(JSON.parse(await f.text()))}catch(x){toast(esc(x.message||x))}};
 })();
-heroWaves();applyLang();autoSelect();update();showTab(store.get('dsr_tab')||'reps');archiveBoot().then(cloudBoot);
+heroWaves();applyLang();autoSelect();update();showTab(store.get('dsr_tab')||'reps');archiveBoot().then(()=>{afBoot();return cloudBoot()});
 </script>
 </body>
 </html>
