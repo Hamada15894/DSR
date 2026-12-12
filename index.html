@@ -327,6 +327,23 @@ table.dt{font-size:14px!important}
 <style id="v40">
 .pg table.tt th.hb{vertical-align:bottom!important;padding-bottom:7px!important}
 </style>
+<style id="v41">
+.pg table.tt tr.tot.tp td{border-top:0;border-bottom:3px solid #FFC700;height:32px}
+.pg table.tt tr.mix.tp td{background:#EEF1FC;color:#2E3670;font-style:normal;font-weight:700;font-size:9.4px;border-bottom:1px solid #C9CFE8}
+.pg table.tt tr.mix.tp+tr td,.pg table.tt tr.mix.tp+tr.ga td{border-top:0}
+</style>
+<style id="v42">
+.pg table.tt.d1 td{height:18px;font-size:9.4px}.pg table.tt.d1 td.c9{font-size:8.2px}
+.pg table.tt.d1 tr.ga td{height:23px;font-size:10.4px}.pg table.tt.d1 tr.ga td:first-child{font-size:11.4px}.pg table.tt.d1 tr.ga td.c9{font-size:8.6px}
+.pg table.tt.d1 tr.tot td{height:28px}.pg table.tt.d1 tr.mix td{height:20px;font-size:8.6px}
+.pg table.tt.d2 td{height:15.5px;font-size:8.6px}.pg table.tt.d2 td.c9{font-size:7.6px;padding:0 2px}
+.pg table.tt.d2 tr.ga td{height:20px;font-size:9.4px}.pg table.tt.d2 tr.ga td:first-child{font-size:10.2px}.pg table.tt.d2 tr.ga td.c9{font-size:8px}
+.pg table.tt.d2 tr.tot td{height:25px;font-size:10px}.pg table.tt.d2 tr.mix td{height:17px;font-size:8px}
+.pg table.tt.d3 td{height:13.5px;font-size:7.8px}.pg table.tt.d3 td.c9{font-size:7px;padding:0 2px}
+.pg table.tt.d3 tr.ga td{height:17.5px;font-size:8.6px}.pg table.tt.d3 tr.ga td:first-child{font-size:9.2px}.pg table.tt.d3 tr.ga td.c9{font-size:7.4px}
+.pg table.tt.d3 tr.tot td{height:22px;font-size:9px}.pg table.tt.d3 tr.mix td{height:15px;font-size:7.4px}
+.pg table.tt.d1 .pbx,.pg table.tt.d2 .pbx,.pg table.tt.d3 .pbx{height:5px}
+</style>
 </head>
 <body>
 <div class="bgw" id="bgw" aria-hidden="true"></div>
@@ -2046,11 +2063,11 @@ const pdfHead=(lab,ck,inK)=>'<tr><th class="hb">'+lab+'</th><th class="n hb">'+P
 function pdfRow(o,ck,inK){
   const cv=v=>{if(!inK)return fN(v);const k=v/1000;return Math.round(v)===0?'-':(Math.abs(k)<10?k.toFixed(1):Math.round(k).toLocaleString('en-US'))};
   const x=o.x,q=statusOf(x.pct,x.target),bgc=(o.k==='s'&&(q.k==='crit'||q.k==='bad'))?q.bg:'';
-  const rc=o.k==='g'?'ga':o.k==='t'?'tot':'rs';
+  const rc=o.k==='g'?'ga':o.k==='t'?'tot'+(o.top?' tp':''):'rs';
   const pc=o.k==='t'?'<b>'+fmtP(x.pct)+'</b>':o.k==='g'?(x.target>0?'<span class="gp" style="color:'+q.tt+'">'+fmtP(x.pct)+'</span>':'-'):pctBar(x.pct,x.target);
   return '<tr class="'+rc+'"'+(bgc?' style="background:'+bgc+'"':'')+'><td class="'+(o.k==='s'?'stl':'')+'" style="--st:'+(o.k==='s'&&x.target>0?q.col:'transparent')+'">'+'<bdi>'+esc(o.label)+'</bdi>'+(o.sub!=null?'<span class="sb">'+esc(o.sub)+'</span>':'')+'</td><td class="n">'+fN(x.target)+'</td><td class="n">'+fN(x.bill)+'</td><td class="n '+cls(x.rem)+'">'+fN(x.rem)+'</td><td>'+pc+'</td>'+ck.map(k=>'<td class="n c9">'+cv(x.cats[k]||0)+'</td>').join('')+'</tr>';
 }
-function mixRow(x,ck){const tot=ck.reduce((a,k)=>a+Math.max(0,x.cats[k]||0),0);return '<tr class="mix"><td>'+PT('mix')+'</td><td></td><td></td><td></td><td></td>'+ck.map(k=>'<td class="n c9">'+(tot>0?Math.round(Math.max(0,x.cats[k]||0)/tot*100)+'%':'-')+'</td>').join('')+'</tr>'}
+function mixRow(x,ck,top){const tot=ck.reduce((a,k)=>a+Math.max(0,x.cats[k]||0),0);return '<tr class="mix'+(top?' tp':'')+'"><td>'+PT('mix')+'</td><td></td><td></td><td></td><td></td>'+ck.map(k=>'<td class="n c9">'+(tot>0?Math.round(Math.max(0,x.cats[k]||0)/tot*100)+'%':'-')+'</td>').join('')+'</tr>'}
 function pdfFrame(first,name,sub,st,P,R,regionTitle){
   const ar=lang==='ar';
   const bandSvg='<svg viewBox="0 0 794 44" preserveAspectRatio="none"><path d="'+wave(794,44,7,300,0,18)+'" fill="rgba(0,201,189,.45)"/><path d="'+wave(794,44,6,240,2,26)+'" fill="rgba(255,199,0,.38)"/><path d="'+wave(794,44,5,420,4,34)+'" fill="#ffffff"/></svg>';
@@ -2083,12 +2100,15 @@ function buildPages(rep){
   const rc0=rep.cats,ck=catKeys().filter(k=>k!=='').sort((a,b)=>((Math.abs(rc0[b]||0)>0.5)-(Math.abs(rc0[a]||0)>0.5))||((rc0[b]||0)-(rc0[a]||0))).concat(Math.abs(rc0['']||0)>0.5?['']:[]);
   const groups={};rep.stores.forEach(s=>{(groups[s.account]=groups[s.account]||[]).push(s)});
   const gl=Object.keys(groups).map(a=>({a,x:aggOf(groups[a])})).sort((p,q)=>q.x.target-p.x.target||q.x.bill-p.x.bill);
-  const items=[];
+  const tx=aggOf(rep.stores),items=[{k:'t',label:PT('gt'),x:tx,top:1}];
   gl.forEach(g=>{items.push({k:'g',label:g.a,sub:'  '+g.x.n+' '+PT('stores'),x:g.x});groups[g.a].slice().sort((p,q)=>q.target-p.target||q.bill-p.bill).forEach(s=>items.push({k:'s',label:s.name,x:s}))});
-  const tx=aggOf(rep.stores);items.push({k:'t',label:PT('gt'),x:tx});
-  const rows=items.map(o=>({h:o.k==='g'?28:o.k==='t'?32:22,g:o.k==='g',html:pdfRow(o,ck,pdfNeedK(items,ck))})).concat(ck.length?[{h:22,html:mixRow(tx,ck)}]:[]);
+  const HD={s:[22,18,15.5,13.5],g:[28,23,20,17.5],t:[32,28,25,22],m:[24,20,17,15]},cap1=1123-262-50-30;
+  const tot=d=>items.reduce((a,o)=>a+HD[o.k][d],0)+(ck.length?HD.m[d]:0);
+  let dn=0;while(dn<3&&tot(dn)>cap1)dn++;if(tot(dn)>cap1)dn=2;
+  const rows=items.map(o=>({h:HD[o.k][dn],g:o.k==='g',html:pdfRow(o,ck,pdfNeedK(items,ck))}));
+  if(ck.length)rows.splice(1,0,{h:HD.m[dn],html:mixRow(tx,ck,1)});
   const chunks=paginateH(rows,1123-262-50-30,1123-150-50-30),n=chunks.length,inK=pdfNeedK(items,ck)?1:0,cg=pdfCols(ck.length,items,ck,inK),hd=pdfHead(PT('store'),ck);
-  return chunks.map((ch,i)=>'<div class="pg'+(ar?' rtl':'')+'">'+pdfFrame(i===0,rep.name,PT('sub'),st,P,R)+'<div class="pbody">'+(i===0?pdfTop(rep,P,ar):'')+'<table class="tt">'+cg+hd+ch.map(x=>x.html).join('')+'</table>'+(inK?'<div class="knote">'+PT('inK')+'</div>':'')+'</div>'+pdfFoot(i,n)+'</div>');
+  return chunks.map((ch,i)=>'<div class="pg'+(ar?' rtl':'')+'">'+pdfFrame(i===0,rep.name,PT('sub'),st,P,R)+'<div class="pbody">'+(i===0?pdfTop(rep,P,ar):'')+'<table class="tt'+(dn?' d'+dn:'')+'">'+cg+hd+ch.map(x=>x.html).join('')+'</table>'+(inK?'<div class="knote">'+PT('inK')+'</div>':'')+'</div>'+pdfFoot(i,n)+'</div>');
 }
 let renderBusy=Promise.resolve();
 function renderCanvases(rep,pagesFn){
@@ -2435,7 +2455,7 @@ function buildRegionPages(){
   const byAcc=Object.keys(R.stores.reduce((m,s)=>(m[s.account]=1,m),{})).map(a=>({a,x:aggOf(R.stores.filter(s=>s.account===a))})).filter(g=>g.x.target>0||Math.abs(g.x.bill)>0.5).sort((p,q)=>q.x.target-p.x.target);
   const reps=R.reps.map(r=>({r,x:aggOf(r.stores)}));
   const allI=byAcc.map(g=>({x:g.x})).concat(reps,[{x:tx}]);const cg=pdfCols(ck.length,allI,ck,0);
-  const tbl=(lab,list)=>'<table class="tt">'+cg+pdfHead(lab,ck,0)+list.map(o=>pdfRow(o,ck,0)).join('')+pdfRow({k:'t',label:PT('total'),x:tx},ck,0)+(ck.length?mixRow(tx,ck):'')+'</table>';
+  const tbl=(lab,list)=>'<table class="tt">'+cg+pdfHead(lab,ck,0)+pdfRow({k:'t',label:PT('total'),x:tx,top:1},ck,0)+(ck.length?mixRow(tx,ck,1):'')+list.map(o=>pdfRow(o,ck,0)).join('')+'</table>';
   const h4=s=>'<h4><span style="color:#0A0F3C;font-weight:700"><em></em>'+s+'</span></h4>';
   const body=pdfTop(tx,P,ar)+h4(PT('acct'))+tbl(PT('acct'),byAcc.map(g=>({k:'s',label:g.a,x:g.x})))+h4(PT('rep'))+tbl(PT('rep'),reps.map(o=>({k:'s',label:repShort(o.r.name),x:o.x})));
   return ['<div class="pg'+(ar?' rtl':'')+'">'+pdfFrame(true,PT('region'),PT('sub'),st,P,R)+'<div class="pbody">'+body+'</div>'+pdfFoot(0,1)+'</div>'];
