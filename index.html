@@ -344,27 +344,17 @@ table.dt{font-size:14px!important}
 .pg table.tt.d3 tr.tot td{height:22px;font-size:9px}.pg table.tt.d3 tr.mix td{height:15px;font-size:7.4px}
 .pg table.tt.d1 .pbx,.pg table.tt.d2 .pbx,.pg table.tt.d3 .pbx{height:5px}
 </style>
-<style id="v43">
-.pg .tcw{margin:2px 0 14px;border-radius:12px;overflow:hidden;background:linear-gradient(115deg,#0A0F3C 0%,#1519A0 55%,#2A30D8 100%);border-top:4px solid #00C9BD;border-bottom:4px solid #FFC700;box-shadow:0 8px 16px -10px rgba(21,25,160,.7)}
-.pg table.tt.tc{margin:0}
-.pg table.tt.tc tr.tot td,.pg table.tt.tc tr.tot.tp td{background:transparent;border:0;color:#fff;font-weight:800;font-size:11.4px;padding:2px 4px 0}
-.pg table.tt.tc tr.tot td:first-child{font-size:12.8px;letter-spacing:.06em;color:#FFE27A}
-.pg table.tt.tc tr.tot td:first-child bdi::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFC700;margin-inline-end:7px;box-shadow:0 0 0 3px rgba(255,199,0,.25)}
-.pg table.tt.tc tr.tot td.c9{font-size:9.6px;padding:2px 3px 0}
-.pg table.tt.tc tr.tot td:nth-child(5) b{display:inline-block;background:#fff;color:#1519A0;border-radius:11px;padding:2px 9px;font-size:11px}
-.pg table.tt.tc tr.tot .neg{color:#FFB4AC}.pg table.tt.tc tr.tot .pos{color:#8FF3C8}
-.pg table.tt.tc tr.mix td,.pg table.tt.tc tr.mix.tp td{background:rgba(255,255,255,.11);color:#BFEFFF;font-style:normal;font-weight:700;font-size:9.4px;border:0;border-top:1px solid rgba(255,255,255,.18)}
-.pg table.tt.tc tr.mix td:first-child{color:#9FE9F5;letter-spacing:.04em}
-.pg table.tt.tc.d1 tr.tot td{font-size:10.8px}.pg table.tt.tc.d2 tr.tot td{font-size:10px}.pg table.tt.tc.d3 tr.tot td{font-size:9.2px}
-</style>
-<style id="v44">
-.pg table.tt.tc tr.tot td:nth-child(5) b.tpl{color:#fff!important;padding:3px 11px;font-size:11.6px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
-.pg table.tt.tc tr.tot td.n.neg{color:#FFA02E;font-size:12.4px}
-.pg table.tt.tc tr.tot td.n.pos{color:#6CF2B2;font-size:12.4px}
-.pg table.tt.tc tr.tot td.c9{font-size:9.6px;font-weight:700;color:#EAF0FF;text-align:center;padding:2px 1px 0;border-left:1px solid rgba(255,255,255,.14)}
-.pg table.tt.tc tr.mix td.c9{text-align:center;padding:0 1px;border-left:1px solid rgba(255,255,255,.14)}
-.pg table.tt.tc tr.tot td.c9:first-of-type{border-left:0}
-.pg table.tt.tc tr.tot td:nth-child(2),.pg table.tt.tc tr.tot td:nth-child(3),.pg table.tt.tc tr.tot td:nth-child(4){padding-left:12px;padding-right:12px}
+<style id="v46">
+#kpis{position:relative}
+#kpis.ksel{margin-top:16px}
+#kpis.ksel .kpi{border-color:#FFC700!important;box-shadow:var(--elev),0 0 0 1.5px rgba(255,199,0,.85),0 14px 26px -14px rgba(255,199,0,.75)!important}
+#kpis.ksel .kpi::before{height:4px!important;background:linear-gradient(90deg,#FFC700,#FFE27A)!important}
+#kpis.ksel .kpi::after{background:radial-gradient(circle,#FFC700,transparent 68%)!important;opacity:.22!important}
+.ksc{position:absolute;top:-15px;inset-inline-start:16px;z-index:4;display:flex;align-items:center;gap:8px;height:28px;padding:0 7px 0 12px;border-radius:15px;background:linear-gradient(120deg,#FFC700,#FFE27A);color:#0A0F3C;font-size:12.5px;line-height:1;box-shadow:0 5px 12px -4px rgba(0,0,0,.55),0 0 0 2px rgba(10,15,60,.55);white-space:nowrap}
+.ksc em{font-style:normal;font-size:13px}.ksc span{font-weight:600;opacity:.75}.ksc b{font-weight:800;font-size:14px}
+.ksc u{text-decoration:none;font-weight:700;background:rgba(10,15,60,.12);border-radius:9px;padding:3px 7px}
+.ksc i{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#0A0F3C;color:#FFE27A;font-weight:800;font-size:12px;cursor:pointer}
+.ksc i:hover{background:#E11D48;color:#fff}
 </style>
 </head>
 <body>
@@ -1358,7 +1348,7 @@ ar:{title:'تقارير DSR',sub:'أداء المناديب حسب شير كل �
  ok:'على المسار',late:'متأخر',noT:'بدون هدف',pace:'المطلوب حتى اليوم',daysLeft:'أيام متبقية',perDay:'مطلوب يوميًا',total:'الإجمالي',
  sales:'مبيعات',rows:'صف',useIt:'استخدام',keep:'مثبت',replaced:'استُبدل بملف أحدث',noData:'أضف ملف البيانات لعرض التقارير.',
  unmS:'مبيعات غير مطابقة لقائمة المتاجر',code:'الكود',value:'القيمة',dupN:'فاتورة مكررة تم تجاهلها',
- stCount:'متجر',noCatMsg:'لا توجد كاتيجري في هذه البيانات.',uncat:'غير مصنف',uncatW:'بعض المبيعات بلا كاتيجري',
+ stCount:'متجر',acctSel:'الحساب المحدد',ofReg:'من هدف المنطقة',ofRegB:'من مبيعات المنطقة',clrSel:'إلغاء التحديد (Esc)',noCatMsg:'لا توجد كاتيجري في هذه البيانات.',uncat:'غير مصنف',uncatW:'بعض المبيعات بلا كاتيجري',
  genPdf:'جارٍ إنشاء التقرير',saved:'تم الحفظ',cancel:'لم يتم الحفظ',nodl:'الحفظ غير متاح هنا',restore:'تم استرجاع قائمة المتاجر المحفوظة',
  mFound:'قائمة المتاجر',acctFound:'أهداف الحساب',needMaster:'ارفع ملف MTD مرة واحدة لقراءة المتاجر والأهداف.',lang:'English',
  dataTo:'آخر فاتورة',of:'من',daysOf:'يوم',period:'الفترة',day:'اليوم',emailPh:'ايميل المندوب',needEmail:'اكتب ايميل المندوب أولًا',
@@ -1378,7 +1368,7 @@ en:{title:'DSR Reports',sub:'Rep performance by store share',s1:'Files',s2:'Sett
  ok:'On pace',late:'Behind',noT:'No target',pace:'Expected by today',daysLeft:'Days left',perDay:'Needed per day',total:'Total',
  sales:'Sales',rows:'rows',useIt:'Use',keep:'Pinned',replaced:'Replaced by a newer file',noData:'Add the data file to see the reports.',
  unmS:'Sales not matching the store list',code:'Code',value:'Value',dupN:'duplicate invoices skipped',
- stCount:'stores',noCatMsg:'This data has no category.',uncat:'Uncategorised',uncatW:'Some sales have no category',
+ stCount:'stores',acctSel:'Selected account',ofReg:'of region target',ofRegB:'of region billing',clrSel:'Clear selection (Esc)',noCatMsg:'This data has no category.',uncat:'Uncategorised',uncatW:'Some sales have no category',
  genPdf:'Building report',saved:'Saved',cancel:'Not saved',nodl:'Saving is not available here',restore:'Saved store list restored',
  mFound:'Store list',acctFound:'Account targets',needMaster:'Load the MTD workbook once to read stores and targets.',lang:'العربية',
  dataTo:'Latest invoice',of:'of',daysOf:'days',period:'Period',day:'Day',emailPh:'Rep email',needEmail:'Enter the rep email first',
@@ -1747,16 +1737,22 @@ function cntUp(el){
 function renderKpis(){
   const R=S.R,k=$('kpis');
   if(!R){k.innerHTML='<div class="kpi" style="grid-column:1/-1"><div class="empty">'+T('noData')+'</div></div>';return}
-  const t=R.total,need=t.target-t.bill,perDay=S.P.left>0?Math.max(0,need)/S.P.left:0;
+  const sel=(S.tab==='reps'&&S.selAcc)?S.selAcc:null;let t=R.total;
+  if(sel){const st0=R.reps.reduce((a,r)=>a.concat(r.stores.filter(x=>x.account===sel)),[]);if(st0.length)t=aggOf(st0);}
+  const isSel=t!==R.total,sh=(v,tot)=>tot>0?Math.round(v/tot*1000)/10+'%':'-';
+  k.classList.toggle('ksel',isSel);
+  const need=t.target-t.bill,perDay=S.P.left>0?Math.max(0,need)/S.P.left:0;
   const good=t.pct>=S.P.pct,st=statusOf(t.pct,t.target),w=Math.max(0,Math.min(100,Math.round(t.pct*100))),dw=Math.round(S.P.elapsed/S.set.days*100);
   const num=(v,neg)=>'<strong class="cu" data-v="'+Math.abs(v)+'" data-neg="'+(neg?1:0)+'">'+fmt(neg?-Math.abs(v):v)+'</strong>';
   k.innerHTML=
-   '<div class="kpi" style="--c:#22D3EE"><small class="cap">'+T('target')+'</small>'+num(t.target)+'<span class="sub">'+t.n+' '+T('stCount')+'</span></div>'
-  +'<div class="kpi" style="--c:#60A5FA"><small class="cap">'+T('bill')+'</small>'+num(t.bill)+'<span class="sub">'+(S.period?T('period')+' '+esc(S.period.label):'')+'</span><div class="kbar"><i style="width:'+w+'%;background:'+st.col+'"></i><u style="inset-inline-start:'+Math.round(S.P.pct*100)+'%"></u></div></div>'
+   (isSel?'<div class="ksc"><em>◎</em><span>'+esc(T('acctSel'))+'</span><b>'+esc(sel)+'</b><u>'+t.n+' '+T('stCount')+'</u><i id="kClr" title="'+esc(T('clrSel'))+'">×</i></div>':'')
+  +'<div class="kpi" style="--c:#22D3EE"><small class="cap">'+T('target')+'</small>'+num(t.target)+'<span class="sub">'+(isSel?sh(t.target,R.total.target)+' '+T('ofReg'):t.n+' '+T('stCount'))+'</span></div>'
+  +'<div class="kpi" style="--c:#60A5FA"><small class="cap">'+T('bill')+'</small>'+num(t.bill)+'<span class="sub">'+(isSel?sh(t.bill,R.total.bill)+' '+T('ofRegB'):(S.period?T('period')+' '+esc(S.period.label):''))+'</span><div class="kbar"><i style="width:'+w+'%;background:'+st.col+'"></i><u style="inset-inline-start:'+Math.round(S.P.pct*100)+'%"></u></div></div>'
   +'<div class="kpi" style="--c:#F87171"><small class="cap">'+T('rem')+'</small><strong class="cu '+cls(t.rem)+'" data-v="'+Math.abs(t.rem)+'" data-neg="'+(t.rem<0?1:0)+'">'+fmt(t.rem)+'</strong><span class="sub">'+T('perDay')+': <b style="direction:ltr;display:inline-block">'+fmt(perDay)+'</b></span></div>'
   +'<div class="kpi" style="--c:#FBBF24"><div class="kring"><div style="position:relative;width:46px;height:46px;flex:none">'+ringSvg(t.pct,S.P.pct,46,6,st.col,'rgba(120,130,180,.25)')+'</div><div><strong class="'+(good?'pos':'neg')+'" style="font-size:23px;display:block;line-height:1.15">'+fmtP(t.pct)+'</strong><small class="cap">'+T('ach')+'</small><span class="sub" style="display:block">'+T('pace')+' '+fmtP(S.P.pct)+'</span></div></div></div>'
   +'<div class="kpi" style="--c:#34D399"><strong>'+S.P.left+' <span style="font-size:13px;font-weight:600;color:var(--muted)">'+T('daysLeft')+'</span></strong><div class="kbar d"><i style="width:'+dw+'%"></i></div><span class="sub">'+S.P.elapsed+' '+T('of')+' '+S.set.days+' '+T('daysOf')+'</span></div>';
-  const key=[t.target,t.bill,t.rem].join('|');
+  const kc=$('kClr');if(kc)kc.onclick=()=>{S.selAcc=null;renderReps()};
+  const key=[sel,t.target,t.bill,t.rem].join('|');
   k.querySelectorAll('.cu').forEach((el,n)=>{el.dataset.from=(S._kv&&S._kv.key!==key)?(S._kv.v[n]||0):0;if(!S._kv||S._kv.key!==key)cntUp(el)});
   S._kv={key,v:[...k.querySelectorAll('.cu')].map(e=>+e.dataset.v*(e.dataset.neg==='1'?-1:1))};
 }
@@ -1961,7 +1957,7 @@ function renderReps(){
   if(an)animNums(tb);
   tb.querySelectorAll('tr.dr[data-r]').forEach(tr=>tr.title=lang==='ar'?'اضغط على الاسم للإرسال':'Click the name to send');
   const sc=$('selClr');if(sc)sc.onclick=()=>{S.selAcc=null;renderReps()};
-  renderAcc2(full,an);renderCatTbl();setTimeout(fit,30);
+  renderAcc2(full,an);renderCatTbl();try{renderKpis()}catch(e){}setTimeout(fit,30);
 }
 function renderAcc2(info,an){
   const R=S.R,tb=$('acTbl2');
@@ -2086,7 +2082,7 @@ function pdfRow(o,ck,inK){
   const cv=v=>{if(!inK)return fN(v);const k=v/1000;return Math.round(v)===0?'-':(Math.abs(k)<10?k.toFixed(1):Math.round(k).toLocaleString('en-US'))};
   const x=o.x,q=statusOf(x.pct,x.target),bgc=(o.k==='s'&&(q.k==='crit'||q.k==='bad'))?q.bg:'';
   const rc=o.k==='g'?'ga':o.k==='t'?'tot'+(o.top?' tp':''):'rs';
-  const pc=o.k==='t'?'<b'+(x.target>0?' class="tpl" style="background:'+q.col+';color:#fff"':'')+'>'+fmtP(x.pct)+'</b>':o.k==='g'?(x.target>0?'<span class="gp" style="color:'+q.tt+'">'+fmtP(x.pct)+'</span>':'-'):pctBar(x.pct,x.target);
+  const pc=o.k==='t'?'<b>'+fmtP(x.pct)+'</b>':o.k==='g'?(x.target>0?'<span class="gp" style="color:'+q.tt+'">'+fmtP(x.pct)+'</span>':'-'):pctBar(x.pct,x.target);
   return '<tr class="'+rc+'"'+(bgc?' style="background:'+bgc+'"':'')+'><td class="'+(o.k==='s'?'stl':'')+'" style="--st:'+(o.k==='s'&&x.target>0?q.col:'transparent')+'">'+'<bdi>'+esc(o.label)+'</bdi>'+(o.sub!=null?'<span class="sb">'+esc(o.sub)+'</span>':'')+'</td><td class="n">'+fN(x.target)+'</td><td class="n">'+fN(x.bill)+'</td><td class="n '+cls(x.rem)+'">'+fN(x.rem)+'</td><td>'+pc+'</td>'+ck.map(k=>'<td class="n c9">'+cv(x.cats[k]||0)+'</td>').join('')+'</tr>';
 }
 function mixRow(x,ck,top){const tot=ck.reduce((a,k)=>a+Math.max(0,x.cats[k]||0),0);return '<tr class="mix'+(top?' tp':'')+'"><td>'+PT('mix')+'</td><td></td><td></td><td></td><td></td>'+ck.map(k=>'<td class="n c9">'+(tot>0?Math.round(Math.max(0,x.cats[k]||0)/tot*100)+'%':'-')+'</td>').join('')+'</tr>'}
@@ -2124,15 +2120,13 @@ function buildPages(rep){
   const gl=Object.keys(groups).map(a=>({a,x:aggOf(groups[a])})).sort((p,q)=>q.x.target-p.x.target||q.x.bill-p.x.bill);
   const tx=aggOf(rep.stores),items=[{k:'t',label:PT('gt'),x:tx,top:1}];
   gl.forEach(g=>{items.push({k:'g',label:g.a,sub:'  '+g.x.n+' '+PT('stores'),x:g.x});groups[g.a].slice().sort((p,q)=>q.target-p.target||q.bill-p.bill).forEach(s=>items.push({k:'s',label:s.name,x:s}))});
-  const HD={s:[22,18,15.5,13.5],g:[28,23,20,17.5],t:[32,28,25,22],m:[24,20,17,15]},cap1=1123-262-50-30-14;
+  const HD={s:[22,18,15.5,13.5],g:[28,23,20,17.5],t:[32,28,25,22],m:[24,20,17,15]},cap1=1123-262-50-30;
   const tot=d=>items.reduce((a,o)=>a+HD[o.k][d],0)+(ck.length?HD.m[d]:0);
   let dn=0;while(dn<3&&tot(dn)>cap1)dn++;if(tot(dn)>cap1)dn=2;
   const rows=items.map(o=>({h:HD[o.k][dn],g:o.k==='g',html:pdfRow(o,ck,pdfNeedK(items,ck))}));
   if(ck.length)rows.splice(1,0,{h:HD.m[dn],html:mixRow(tx,ck,1)});
-  const topRows=rows.splice(0,ck.length?2:1),topH=topRows.reduce((a,r)=>a+r.h,0);
-  const chunks=paginateH(rows,cap1-topH,1123-150-50-30);if(!chunks.length)chunks.push([]);
-  const n=chunks.length,inK=pdfNeedK(items,ck)?1:0,cg=pdfCols(ck.length,items,ck,inK),hd=pdfHead(PT('store'),ck);
-  return chunks.map((ch,i)=>'<div class="pg'+(ar?' rtl':'')+'">'+pdfFrame(i===0,rep.name,PT('sub'),st,P,R)+'<div class="pbody">'+(i===0?pdfTop(rep,P,ar)+'<div class="tcw"><table class="tt tc'+(dn?' d'+dn:'')+'">'+cg+topRows.map(x=>x.html).join('')+'</table></div>':'')+'<table class="tt'+(dn?' d'+dn:'')+'">'+cg+hd+ch.map(x=>x.html).join('')+'</table>'+(inK?'<div class="knote">'+PT('inK')+'</div>':'')+'</div>'+pdfFoot(i,n)+'</div>');
+  const chunks=paginateH(rows,1123-262-50-30,1123-150-50-30),n=chunks.length,inK=pdfNeedK(items,ck)?1:0,cg=pdfCols(ck.length,items,ck,inK),hd=pdfHead(PT('store'),ck);
+  return chunks.map((ch,i)=>'<div class="pg'+(ar?' rtl':'')+'">'+pdfFrame(i===0,rep.name,PT('sub'),st,P,R)+'<div class="pbody">'+(i===0?pdfTop(rep,P,ar):'')+'<table class="tt'+(dn?' d'+dn:'')+'">'+cg+hd+ch.map(x=>x.html).join('')+'</table>'+(inK?'<div class="knote">'+PT('inK')+'</div>':'')+'</div>'+pdfFoot(i,n)+'</div>');
 }
 let renderBusy=Promise.resolve();
 function renderCanvases(rep,pagesFn){
@@ -2488,7 +2482,7 @@ Object.assign(I18N.ar,{tabAdmin:'أدمن',admCatsT:'أهداف الكاتيجر
 Object.assign(I18N.en,{tabAdmin:'Admin',admCatsT:'Category targets',imgZoneT:'Upload the category table image',imgZoneH:'Drop the image here or click, or paste it with Ctrl+V. You review the numbers before adding.',catHint2:'You can also type a target directly, or paste two Excel columns: category, then target.',catClr:'Clear this period targets',admDlT:'Downloads and backup',bkSave:'Save a backup',bkLoad:'Restore a backup',bkNote:'A backup keeps sales, targets and contacts. Restore it in any browser or device.',bkBad:'This is not a backup file',bkOk:'Restored',noTgtYet:'No targets added yet',addedAt:'Added',dataAt:'Data',tgtAdded:'Targets added',fromImg:'from image',fromPaste:'paste',imgTitle:'Category targets from an image',imgRead:'Reading the image... (internet needed the first time)',imgFail:'Could not read the image',imgCheck:'Check the numbers before adding. You can edit any value.',imgSum:'Sum',imgDiff:'does not match the image Total, please check',imgNone:'No category names with numbers found. Try a clearer screenshot of the table.',imgSkip:'Ignored',imgAdd:'Add targets',cancelB:'Cancel',imgBtn:'Add targets from an image (or paste the image with Ctrl+V)',catCol:'Category',catHint:'Click a target cell to enter it, or paste two Excel columns: category, then target.',addToday:"+ Today's sales",unrec:'Could not recognize the file columns',shareW:'Store shares do not total 100%',filesB:'Files',tabReps:'Reps',tabAccts:'Accounts',tabCats:'Categories',tabRegion:'Northern Region',catShare:'Share',regName:'Northern Region · Modern Trade',regXls:'Region Excel',regPdf:'Region PDF',byAcc:'By account',byRep:'By rep'});
 function closeDrawer(){$('drawer').hidden=true}
 function openDrawer(){$('drawer').hidden=false}
-function showTab(k){document.body.classList.toggle('tab-plan',k==='plan');document.body.classList.toggle('tab-prod',k==='prod');setTimeout(fit,30);if(k==='reps'&&S.tab!=='reps'){doAnim=true;try{renderReps()}catch(e){}}S.tab=k;['reps','accts','cats','region','plan','prod','admin'].forEach(x=>{$('p-'+x).hidden=x!==k});if(k==='plan')renderPlan();if(k==='prod')renderProd();if(k==='admin')renderArchive();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));store.set('dsr_tab',k)}
+function showTab(k){document.body.classList.toggle('tab-plan',k==='plan');document.body.classList.toggle('tab-prod',k==='prod');setTimeout(fit,30);if(k==='reps'&&S.tab!=='reps'){doAnim=true;try{renderReps()}catch(e){}}S.tab=k;try{renderKpis()}catch(e){}['reps','accts','cats','region','plan','prod','admin'].forEach(x=>{$('p-'+x).hidden=x!==k});if(k==='plan')renderPlan();if(k==='prod')renderProd();if(k==='admin')renderArchive();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));store.set('dsr_tab',k)}
 $('filesBtn').onclick=()=>showTab('admin');$('drClose').onclick=closeDrawer;
 $('drawer').onclick=e=>{if(e.target.id==='drawer')closeDrawer()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
