@@ -356,6 +356,7 @@ table.dt{font-size:14px!important}
 .ksc i{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#0A0F3C;color:#FFE27A;font-weight:800;font-size:12px;cursor:pointer}
 .ksc i:hover{background:#E11D48;color:#fff}
 </style>
+<style id="v47">.band .acx{display:inline-block;margin-top:5px;background:#FFC700;color:#0A0F3C;font-weight:800;font-size:11px;padding:2px 10px;border-radius:10px}</style>
 </head>
 <body>
 <div class="bgw" id="bgw" aria-hidden="true"></div>
@@ -1619,7 +1620,7 @@ window.addEventListener('load',()=>setTimeout(fit,400));
 [500,1500,3500].forEach(t=>setTimeout(()=>{if(needFit())fit()},t));
 function renderHero(){
   const mm=S.srcs.find(x=>!x.addon&&x.include&&x.at);
-  $('topSub').textContent=(lang==='ar'?'أداء المبيعات · المنطقة الشمالية':'Sales performance · Northern Region')+(mm?' · '+T('dataAt')+' '+fmtAt(mm.at):'');
+  $('topSub').textContent=(lang==='ar'?'أداء المبيعات · المنطقة الشمالية':'Sales performance · Northern Region')+(mm?' · '+T('dataAt')+' '+fmtAt(mm.at):'')+' · b62';
   const p=S.period,R=S.R;let c='';
   c+='<span class="chip y">'+T('period')+' '+(p?esc(p.label):'')+'</span>';
   c+='<span class="chip t">'+T('day')+' '+S.P.elapsed+' '+T('of')+' '+S.set.days+'</span>';
@@ -1734,10 +1735,18 @@ function cntUp(el){
   const step=n=>{const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);el.textContent=f(from+(v-from)*e);if(p<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
+/* ---- account filter view ---- */
+function viewR(){const R=S.R,sel=S.selAcc;if(!R||!sel)return R;const stores=R.stores.filter(x=>x.account===sel);if(!stores.length)return R;
+  const reps=R.reps.map(r=>{const st=r.stores.filter(x=>x.account===sel);return st.length?Object.assign({},r,aggOf(st),{stores:st}):null}).filter(Boolean);
+  return Object.assign({},R,{reps,stores,total:aggOf(stores),accounts:R.accounts.filter(a=>a.account===sel)})}
+function withView(fn){const o=S.R,v=viewR();if(v===o)return fn();S.R=v;try{return fn()}finally{S.R=o}}
+const withV=f=>function(...a){return withView(()=>f.apply(this,a))};
+const withVA=f=>async function(...a){const o=S.R,v=viewR();if(v===o)return f.apply(this,a);S.R=v;try{return await f.apply(this,a)}finally{S.R=o}};
+function repAt(i){const r=S.R.reps[i],sel=S.selAcc;if(!sel)return r;const st=r.stores.filter(x=>x.account===sel);return st.length?Object.assign({},r,aggOf(st),{stores:st}):r}
 function renderKpis(){
   const R=S.R,k=$('kpis');
   if(!R){k.innerHTML='<div class="kpi" style="grid-column:1/-1"><div class="empty">'+T('noData')+'</div></div>';return}
-  const sel=(S.tab==='reps'&&S.selAcc)?S.selAcc:null;let t=R.total;
+  const sel=(['reps','cats','region','plan'].includes(S.tab)&&S.selAcc)?S.selAcc:null;let t=R.total;
   if(sel){const st0=R.reps.reduce((a,r)=>a.concat(r.stores.filter(x=>x.account===sel)),[]);if(st0.length)t=aggOf(st0);}
   const isSel=t!==R.total,sh=(v,tot)=>tot>0?Math.round(v/tot*1000)/10+'%':'-';
   k.classList.toggle('ksel',isSel);
@@ -1957,7 +1966,7 @@ function renderReps(){
   if(an)animNums(tb);
   tb.querySelectorAll('tr.dr[data-r]').forEach(tr=>tr.title=lang==='ar'?'اضغط على الاسم للإرسال':'Click the name to send');
   const sc=$('selClr');if(sc)sc.onclick=()=>{S.selAcc=null;renderReps()};
-  renderAcc2(full,an);renderCatTbl();try{renderKpis()}catch(e){}setTimeout(fit,30);
+  renderAcc2(full,an);renderCatTbl();try{renderKpis();renderCatTab();renderRegion();if(S.tab==='plan')renderPlan()}catch(e){console.error(e)}setTimeout(fit,30);
 }
 function renderAcc2(info,an){
   const R=S.R,tb=$('acTbl2');
@@ -2090,7 +2099,7 @@ function pdfFrame(first,name,sub,st,P,R,regionTitle){
   const ar=lang==='ar';
   const bandSvg='<svg viewBox="0 0 794 44" preserveAspectRatio="none"><path d="'+wave(794,44,7,300,0,18)+'" fill="rgba(0,201,189,.45)"/><path d="'+wave(794,44,6,240,2,26)+'" fill="rgba(255,199,0,.38)"/><path d="'+wave(794,44,5,420,4,34)+'" fill="#ffffff"/></svg>';
   if(!first)return '<div class="pmini">'+esc(name)+'<span>'+PT('ey')+(S.period?' · '+PT('period')+' '+esc(S.period.label):'')+'</span></div>';
-  return '<div class="band"><div class="stripe" style="background:'+st.col+'"></div><div class="glow"></div><div class="txt"><div><div class="ey">'+PT('ey')+'</div><div class="rname">'+esc(name)+'</div><div class="sub">'+esc(sub)+'</div></div>'
+  return '<div class="band"><div class="stripe" style="background:'+st.col+'"></div><div class="glow"></div><div class="txt"><div><div class="ey">'+PT('ey')+'</div><div class="rname">'+esc(name)+'</div><div class="sub">'+esc(sub)+'</div>'+(S.selAcc?'<div class="acx">'+(ar?'الحساب':'Account')+': '+esc(S.selAcc)+'</div>':'')+'</div>'
    +'<div class="r">'+(S.period?'<span class="pchip">'+PT('period')+' '+esc(S.period.label)+'</span><br>':'')+PT('start')+' '+esc(S.set.start)+' · '+PT('day')+' '+P.elapsed+' '+PT('of')+' '+S.set.days+'<br>'+P.left+' '+PT('left')+(R.maxD?'<br>'+PT('latest')+' '+dstr(R.maxD):'')+'</div></div>'+bandSvg+'</div>';
 }
 function pdfTop(x,P,ar){
@@ -2156,12 +2165,12 @@ async function saveFile(name,data){
   try{const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();return 'ok'}catch(e){toast(T('nodl'));return 'err'}
 }
 async function exportOne(i,btn){
-  const rep=S.R.reps[i];btn.disabled=true;toast(T('genPdf')+' · '+esc(rep.name),0.3);
+  const rep=repAt(i);btn.disabled=true;toast(T('genPdf')+' · '+esc(rep.name),0.3);
   try{const buf=await renderPdf(rep);const r=await saveFile(pdfName(rep),buf);if(r==='ok')toast(T('saved'))}
   catch(e){console.error(e);toast(esc(e.message||e))}
   btn.disabled=false;
 }
-const pdfName=rep=>'DSR '+(S.period?'P'+S.period.label.slice(-2)+' ':'')+'- '+safe(rep.name)+'.pdf';
+const pdfName=rep=>'DSR '+(S.period?'P'+S.period.label.slice(-2)+' ':'')+'- '+safe(rep.name)+(S.selAcc?' - '+safe(S.selAcc):'')+'.pdf';
 
 /* ---------- messages ---------- */
 function fmtDate(){return S.set.today}
@@ -2291,7 +2300,7 @@ let sdIdx=-1;
 const sdStatus=h=>{const e=$('sdStatus');if(e)e.innerHTML=h;else toast(h.replace(/<[^>]+>/g,' '))};
 let sdPre=null;S.mfmt=store.get('dsr_mfmt')||'msg';
 function openSend(i){
-  const rep=S.R.reps[i],c=contactOf(rep);sdIdx=i;
+  const rep=repAt(i),c=contactOf(rep);sdIdx=i;
   modal('<div class="sd-head"><div class="av" style="--g:'+GRADS[i%GRADS.length]+'">'+esc(initials(rep.name))+'</div><div style="min-width:0"><h3>'+esc(rep.name)+'</h3><div class="hint">'+T('ach')+' '+fmtP(rep.pct)+' · '+T('target')+' '+fmt(rep.target)+' · '+T('bill')+' '+fmt(rep.bill)+'</div></div></div>'
    +'<div class="sd-two"><label class="field"><span>'+T('phone')+'</span><input id="sdPhone" dir="ltr" inputmode="tel" placeholder="05xxxxxxxx" value="'+esc(c.phone)+'"></label>'
    +'<label class="field"><span>'+T('email')+'</span><input id="sdMail" dir="ltr" type="email" placeholder="name@example.com" value="'+esc(c.email)+'"></label></div>'
@@ -2310,12 +2319,12 @@ function openSend(i){
     b.onclick=async()=>{try{const buf=await renderPdf(rep);await navigator.share({files:[new File([buf],pdfName(rep),{type:'application/pdf'})],text:waText(rep)})}catch(e){}}}}catch(e){}
 }
 function readContact(i){
-  const rep=S.R.reps[i];
+  const rep=repAt(i);
   if($('sdPhone')){saveContact(rep,'phone',$('sdPhone').value);saveContact(rep,'email',$('sdMail').value)}
   return contactOf(rep);
 }
 async function sendWA(i){
-  const rep=S.R.reps[i],c=readContact(i),num=waNumber(c.phone);
+  const rep=repAt(i),c=readContact(i),num=waNumber(c.phone);
   if(!num){sdStatus(c.phone?T('noPhone'):T('needPhone'));const p=$('sdPhone');if(p)p.focus();return}
   const btn=$('sdWA');if(btn)btn.disabled=true;
   sdStatus(T('waBuilding'));
@@ -2344,7 +2353,7 @@ async function sendWA(i){
   if(btn)btn.disabled=false;
 }
 async function sendMail(i){
-  const rep=S.R.reps[i],c=readContact(i),to=(c.email||'').trim();
+  const rep=repAt(i),c=readContact(i),to=(c.email||'').trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){sdStatus(T('needEmail'));const p=$('sdMail');if(p)p.focus();return}
   const btn=$('sdOL');if(btn)btn.disabled=true;sdStatus(T('waBuilding'));
   try{
@@ -2406,7 +2415,7 @@ $('xlsReps').onclick=async()=>{
     const r=await saveFile('DSR Excel by rep '+S.set.today+'.zip',await zip.generateAsync({type:'blob'}));if(r==='ok')toast(T('saved'))}catch(e){toast(esc(e.message||e))}
   b.disabled=false;
 };
-async function xlsOne(i){await lib('xlsx');const rp=S.R.reps[i];const r=await saveFile(xlsName(rp),xlsBook([rp.name]));if(r==='ok')toast(T('saved'))}
+async function xlsOne(i){await lib('xlsx');const rp=repAt(i);const r=await saveFile(xlsName(rp),withView(()=>xlsBook([rp.name])));if(r==='ok')toast(T('saved'))}
 
 
 /* ---------- v10: categories tab, region tab, drawer, tabs ---------- */
@@ -2414,7 +2423,7 @@ const shortN=n=>String(n).split(/\s+/).slice(0,2).join(' ');
 function catTotals(){const R=S.R,cs={};R.stores.forEach(s=>{for(const k in s.cats)cs[k]=(cs[k]||0)+s.cats[k]});const keys=Object.keys(cs).filter(k=>Math.abs(cs[k])>0.5).sort((a,b)=>((a==='')-(b===''))||cs[b]-cs[a]);return{cs,keys}}
 function renderCatTab(){
   const R=S.R,b=$('catBox');if(!b)return;if(!R){b.innerHTML='';return}
-  const {cs,keys:k0}=catTotals(),tg=catTgt(),keys=[...new Set(k0.concat(Object.keys(tg).filter(k=>tg[k]>0)))];
+  const {cs,keys:k0}=catTotals(),cdv=S.selAcc?catData():null,tg=cdv?cdv.rows.reduce((o,r)=>(r.t>0&&(o[r.k]=r.t),o),{}):catTgt(),keys=[...new Set(k0.concat(Object.keys(tg).filter(k=>tg[k]>0)))];
   if(!keys.length){b.innerHTML='<div class="empty">'+T('noCatMsg')+'</div>';return}
   const tot=keys.reduce((a,k)=>a+Math.max(0,cs[k]),0),reps=R.reps;
   let h='<div class="cstack">'+keys.map((k,i)=>'<div style="width:'+(Math.max(0,cs[k])/Math.max(1,tot)*100).toFixed(2)+'%;background:'+PAL[i%PAL.length]+'"></div>').join('')+'</div>';
@@ -2429,7 +2438,7 @@ function renderRegion(){
   const t=R.total,s=statusOf(t.pct,t.target),exp=t.target*S.P.pct,gap=exp-t.bill,need=Math.max(0,t.target-t.bill),perDay=S.P.left>0?need/S.P.left:0;
   const zero=R.stores.filter(x=>x.target>0&&x.bill<=0.5).length;
   const accs=R.accounts.filter(a=>a.target>0||Math.abs(a.bill)>0.5);
-  let h='<div class="regtop" style="--st:'+s.col+';--sts:'+s.soft+'"><div class="regh"><span class="regn">'+T('regName')+'</span><span class="pill st">'+s.t+'</span><span class="hint">'+fmtP(t.pct)+' / '+fmtP(S.P.pct)+'</span></div>'
+  let h='<div class="regtop" style="--st:'+s.col+';--sts:'+s.soft+'"><div class="regh"><span class="regn">'+T('regName')+(S.selAcc?' · '+esc(S.selAcc):'')+'</span><span class="pill st">'+s.t+'</span><span class="hint">'+fmtP(t.pct)+' / '+fmtP(S.P.pct)+'</span></div>'
    +'<div class="regact"><button class="btn sm" id="regXls" type="button">'+T('regXls')+'</button><button class="btn sm primary" id="regPdf" type="button">'+T('regPdf')+'</button></div></div>'
    +'<div class="rstats"><div class="rstat"><small>'+T('expToday')+'</small><b>'+fmt(exp)+'</b></div><div class="rstat"><small>'+T('vsExp')+'</small><b style="color:'+(gap>0?s.col:'#0B8F5E')+'">'+fmt(-gap)+'</b></div><div class="rstat"><small>'+T('perDay')+'</small><b>'+fmt(perDay)+'</b></div><div class="rstat"><small>'+T('noSales')+'</small><b>'+zero+'</b></div></div>'
    +'<div class="cols2"><div><h4>'+T('byAcc')+'</h4><div class="tablewrap"><table class="t"><thead><tr><th>'+T('account')+'</th><th class="n">'+T('target')+'</th><th class="n">'+T('bill')+'</th><th>'+T('ach')+'</th></tr></thead><tbody>'
@@ -2442,7 +2451,7 @@ function renderRegion(){
   $('regXls').onclick=async()=>{await lib('xlsx');const r=await saveFile(regName('xlsx'),xlsRegion());if(r==='ok')toast(T('saved'))};
   $('regPdf').onclick=async e=>{const bt=e.currentTarget;bt.disabled=true;toast(T('genPdf'),0.3);try{const r=await saveFile(regName('pdf'),canvasesToPdf(await renderCanvases(null,buildRegionPages)));if(r==='ok')toast(T('saved'))}catch(x){console.error(x);toast(esc(x.message||x))}bt.disabled=false};
 }
-const regName=ext=>'DSR '+(S.period?'P'+S.period.label.slice(-2)+' ':'')+'- Northern Region '+S.set.today+'.'+ext;
+const regName=ext=>'DSR '+(S.period?'P'+S.period.label.slice(-2)+' ':'')+'- Northern Region '+(S.selAcc?safe(S.selAcc)+' ':'')+S.set.today+'.'+ext;
 function xlsRegion(){
   const R=S.R,P=S.P,t=R.total,st=statusOf(t.pct,t.target),{cs,keys}=catTotals();
   const num=v=>({t:'n',v:Math.round(v),z:'#,##0;(#,##0);-'}),pc=v=>v==null?{t:'s',v:''}:{t:'n',v:v,z:'0.0%'};
@@ -3055,6 +3064,7 @@ async function prodExport(){
     const d=new Date(),zz=n=>String(n).padStart(2,'0');const r=await saveFile('DSR backup '+d.getFullYear()+'-'+zz(d.getMonth()+1)+'-'+zz(d.getDate())+'.json',new Blob([JSON.stringify({app:'dsr',at:d.toISOString(),data:o,archive:ar})],{type:'application/json'}));if(r==='ok')toast(T('saved'))};
   $('bkIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await restoreJSON(JSON.parse(await f.text()))}catch(x){toast(esc(x.message||x))}};
 })();
+renderCatTab=withV(renderCatTab);renderRegion=withV(renderRegion);renderPlan=withV(renderPlan);planScope=withV(planScope);planRows=withV(planRows);buildPlanPages=withV(buildPlanPages);xlsRegion=withV(xlsRegion);buildRegionPages=withV(buildRegionPages);planDo=withVA(planDo);
 heroWaves();applyLang();autoSelect();update();showTab(store.get('dsr_tab')||'reps');archiveBoot().then(()=>{afBoot();return cloudBoot()});
 </script>
 </body>
